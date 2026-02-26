@@ -9,6 +9,11 @@ interface EnlaceNavegacion {
   ruta: string;
 }
 
+interface EventoScrollSuave {
+  scroll: { y: number };
+  limit?: { y: number };
+}
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -36,8 +41,15 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   private observadorMutaciones?: MutationObserver;
   private temporizadorMutaciones?: ReturnType<typeof setTimeout>;
   private temporizadorMagnetico?: ReturnType<typeof setTimeout>;
+  private temporizadorVigilanciaScroll?: ReturnType<typeof setInterval>;
   private limpiezasMagnetico: Array<() => void> = [];
+  private posicionScrollActual = 0;
+  private ultimoScrollY = 0;
+  private desplazamientoCortina = 0;
+  private baseCortina = 0;
+  private aperturaCortina = 0;
   private suscripcionRuta: Subscription;
+  private usarScrollSuave = true;
 
   constructor(private router: Router, private ngZone: NgZone) {
     this.rutaActual = this.router.url;
@@ -49,18 +61,23 @@ export class AppComponent implements AfterViewInit, OnDestroy {
           return;
         }
 
-        this.rutaActual = evento.urlAfterRedirects;
+        this.rutaActual = this.normalizarRuta(evento.urlAfterRedirects);
         this.menuAbierto = false;
         document.body.style.overflow = '';
-        this.programarReinicioScrollSuave();
+        this.posicionScrollActual = 0;
+        this.ultimoScrollY = 0;
+        this.restablecerCortinaFooter();
+        this.programarReinicioScrollSuave(true, 0, false);
         this.programarEfectoMagnetico();
       });
   }
 
   ngAfterViewInit(): void {
+    this.usarScrollSuave = this.debeUsarScrollSuave();
     this.inicializarScrollSuave();
     setTimeout(() => this.sincronizarScrollSuave(false), 120);
     setTimeout(() => this.sincronizarScrollSuave(false), 420);
+    this.iniciarVigilanciaScrollSuave();
     this.programarEfectoMagnetico();
   }
 
@@ -76,7 +93,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
 
   @HostListener('window:pageshow')
   alMostrarPagina(): void {
-    this.sincronizarScrollSuave(false);
+    this.programarReinicioScrollSuave(true, this.posicionScrollActual);
   }
 
   @HostListener('document:visibilitychange')
@@ -85,7 +102,12 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    this.sincronizarScrollSuave(false);
+    this.programarReinicioScrollSuave(true, this.posicionScrollActual);
+  }
+
+  @HostListener('window:focus')
+  alRecuperarFocoVentana(): void {
+    this.programarReinicioScrollSuave(true, this.posicionScrollActual);
   }
 
   @HostListener('window:app-content-updated')
@@ -95,21 +117,33 @@ export class AppComponent implements AfterViewInit, OnDestroy {
 
   @HostListener('window:app-scroll-reinit')
   alSolicitarReinicioScroll(): void {
-    this.programarReinicioScrollSuave(false);
+    this.programarReinicioScrollSuave(false, this.posicionScrollActual, true);
   }
 
   @HostListener('window:wheel')
   alUsarRueda(): void {
-    this.verificarEstadoScrollSuave();
+    this.reactivarScrollSuaveSiHaceFalta();
   }
 
   @HostListener('window:touchstart')
   alIniciarToque(): void {
-    this.verificarEstadoScrollSuave();
+    this.reactivarScrollSuaveSiHaceFalta();
   }
 
   @HostListener('window:resize')
   alRedimensionarVentana(): void {
+    const siguienteModoScrollSuave = this.debeUsarScrollSuave();
+    if (siguienteModoScrollSuave !== this.usarScrollSuave) {
+      this.usarScrollSuave = siguienteModoScrollSuave;
+      if (!this.usarScrollSuave) {
+        this.desplazamientoSuave?.destroy();
+        this.desplazamientoSuave = undefined;
+        this.detenerObservadorMutaciones();
+      } else {
+        this.inicializarScrollSuave();
+      }
+    }
+
     this.sincronizarScrollSuave(false);
   }
 
@@ -134,7 +168,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   }
 
   get usarTextoOscuroEnEncabezado(): boolean {
-    return this.rutaActual.startsWith('/trabajos') || this.rutaActual.startsWith('/sobre-mi');
+    return this.rutaActual.startsWith('/trabajos') || this.rutaActual.startsWith('/sobre-mi') || this.rutaActual.startsWith('/archivo');
   }
 
   ngOnDestroy(): void {
@@ -150,13 +184,16 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     if (this.temporizadorMagnetico) {
       clearTimeout(this.temporizadorMagnetico);
     }
+    if (this.temporizadorVigilanciaScroll) {
+      clearInterval(this.temporizadorVigilanciaScroll);
+    }
     this.limpiarEfectoMagnetico();
     this.desplazamientoSuave?.destroy();
     document.body.style.overflow = '';
   }
 
   private inicializarScrollSuave(): void {
-    if (!this.contenedorScroll || typeof window === 'undefined') {
+    if (!this.contenedorScroll || typeof window === 'undefined' || !this.usarScrollSuave) {
       return;
     }
 
@@ -180,10 +217,20 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       }
     });
 
-    this.desplazamientoSuave.on('scroll', (evento: { scroll: { y: number } }) => {
-      this.ngZone.run(() => {
-        this.mostrarBotonFlotante = evento.scroll.y > 120;
-      });
+    this.desplazamientoSuave.on('scroll', (evento: EventoScrollSuave) => {
+      const posicionY = evento.scroll.y;
+      const delta = posicionY - this.ultimoScrollY;
+      const limiteRecorrido = typeof evento.limit?.y === 'number' ? evento.limit.y : undefined;
+      this.ultimoScrollY = posicionY;
+      this.posicionScrollActual = evento.scroll.y;
+      const siguienteVisibilidadBoton = evento.scroll.y > 120;
+      this.actualizarCortinaFooter(delta, posicionY, limiteRecorrido);
+
+      if (siguienteVisibilidadBoton !== this.mostrarBotonFlotante) {
+        this.ngZone.run(() => {
+          this.mostrarBotonFlotante = siguienteVisibilidadBoton;
+        });
+      }
     });
 
     this.iniciarObservadorMutaciones();
@@ -191,7 +238,15 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     this.vincularCargaImagenes();
   }
 
-  private sincronizarScrollSuave(restablecerPosicion: boolean): void {
+  private sincronizarScrollSuave(restablecerPosicion: boolean, posicionObjetivo: number = 0): void {
+    if (!this.usarScrollSuave) {
+      if (restablecerPosicion) {
+        const posicionNormalizada = Math.max(posicionObjetivo, 0);
+        window.scrollTo({ top: posicionNormalizada, behavior: 'auto' });
+      }
+      return;
+    }
+
     if (!this.contenedorScroll || typeof window === 'undefined') {
       return;
     }
@@ -207,7 +262,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     }
 
     this.desplazamientoSuave.start();
-    this.actualizarScrollSuave(restablecerPosicion);
+    this.actualizarScrollSuave(restablecerPosicion, posicionObjetivo);
     this.vincularCargaImagenes();
   }
 
@@ -218,30 +273,63 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     this.inicializarScrollSuave();
   }
 
-  private programarReinicioScrollSuave(restablecerPosicion: boolean = true): void {
+  private programarReinicioScrollSuave(
+    restablecerPosicion: boolean = false,
+    posicionObjetivo: number = 0,
+    forzarReinicio: boolean = false
+  ): void {
     if (this.temporizadorReinicio) {
       clearTimeout(this.temporizadorReinicio);
     }
 
     this.temporizadorReinicio = setTimeout(() => {
-      this.reinicializarScrollSuave();
-      this.sincronizarScrollSuave(restablecerPosicion);
+      if (forzarReinicio) {
+        this.reinicializarScrollSuave();
+      }
+      this.sincronizarScrollSuave(restablecerPosicion, posicionObjetivo);
     }, 60);
   }
 
-  private verificarEstadoScrollSuave(): void {
+  private reactivarScrollSuaveSiHaceFalta(): void {
     if (typeof document === 'undefined') {
       return;
     }
+
+    this.desplazamientoSuave?.start();
+    this.desplazamientoSuave?.update();
 
     if (!document.documentElement.classList.contains('has-scroll-smooth')) {
       this.reinicializarScrollSuave();
     }
   }
 
-  private actualizarScrollSuave(restablecerPosicion: boolean): void {
+  private iniciarVigilanciaScrollSuave(): void {
+    if (typeof window === 'undefined' || !this.usarScrollSuave) {
+      return;
+    }
+
+    if (this.temporizadorVigilanciaScroll) {
+      clearInterval(this.temporizadorVigilanciaScroll);
+    }
+
+    this.temporizadorVigilanciaScroll = setInterval(() => {
+      if (typeof document === 'undefined' || document.visibilityState !== 'visible' || this.menuAbierto) {
+        return;
+      }
+
+      this.reactivarScrollSuaveSiHaceFalta();
+    }, 12000);
+  }
+
+  private actualizarScrollSuave(restablecerPosicion: boolean, posicionObjetivo: number = 0): void {
     if (!this.desplazamientoSuave) {
       return;
+    }
+
+    if (restablecerPosicion) {
+      const posicionNormalizada = Math.max(posicionObjetivo, 0);
+      this.desplazamientoSuave.scrollTo(posicionNormalizada, { duration: 0, disableLerp: true });
+      this.posicionScrollActual = posicionNormalizada;
     }
 
     this.habilitarRepeticionAnimaciones();
@@ -252,7 +340,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       const temporizador = setTimeout(() => {
         this.desplazamientoSuave?.update();
         if (restablecerPosicion && indice === 0) {
-          this.desplazamientoSuave?.scrollTo(0, { duration: 0, disableLerp: true });
+          this.desplazamientoSuave?.scrollTo(Math.max(posicionObjetivo, 0), { duration: 0, disableLerp: true });
         }
       }, retraso);
 
@@ -406,5 +494,63 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   private limpiarEfectoMagnetico(): void {
     this.limpiezasMagnetico.forEach((limpiar) => limpiar());
     this.limpiezasMagnetico = [];
+  }
+
+  private actualizarCortinaFooter(delta: number, posicionY: number, limiteRecorrido?: number): void {
+    if (typeof document === 'undefined') {
+      return;
+    }
+
+    const alturaContenido = this.contenedorScroll?.nativeElement.scrollHeight ?? document.documentElement.scrollHeight;
+    const maximoRecorridoPorAltura = Math.max(alturaContenido - window.innerHeight, 1);
+    const maximoRecorrido = Math.max(limiteRecorrido ?? 0, maximoRecorridoPorAltura, 1);
+    const progreso = Math.max(0, Math.min(1, posicionY / maximoRecorrido));
+    this.baseCortina = -Math.pow(progreso, 1.08) * 38;
+    this.aperturaCortina = Math.min(16, Math.pow(progreso, 1.06) * 22);
+    const reaccion = Math.max(-8, Math.min(8, -delta * 0.3));
+    this.desplazamientoCortina = this.baseCortina + reaccion;
+    this.aplicarDesplazamientoCortina();
+  }
+
+  private aplicarDesplazamientoCortina(): void {
+    if (typeof document === 'undefined') {
+      return;
+    }
+
+    this.desplazamientoCortina = Math.max(-60, Math.min(20, this.desplazamientoCortina));
+    const valor = `${this.desplazamientoCortina.toFixed(2)}px`;
+    const apertura = `${this.aperturaCortina.toFixed(2)}px`;
+    document.documentElement.style.setProperty('--desplazamiento-cortina-footer', valor);
+    document.documentElement.style.setProperty('--dcf', valor);
+    document.documentElement.style.setProperty('--apertura-cortina-footer', apertura);
+  }
+
+  private restablecerCortinaFooter(): void {
+    if (typeof document === 'undefined') {
+      return;
+    }
+
+    this.baseCortina = 0;
+    this.aperturaCortina = 0;
+    this.desplazamientoCortina = 0;
+    document.documentElement.style.setProperty('--desplazamiento-cortina-footer', '0px');
+    document.documentElement.style.setProperty('--dcf', '0px');
+    document.documentElement.style.setProperty('--apertura-cortina-footer', '0px');
+  }
+
+  private normalizarRuta(url: string): string {
+    return url.split('#')[0].split('?')[0] || '/';
+  }
+
+  private debeUsarScrollSuave(): boolean {
+    if (typeof window === 'undefined') {
+      return false;
+    }
+
+    const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pantallaPequena = window.innerWidth < 900;
+    const cpuLimitada = (window.navigator.hardwareConcurrency ?? 8) <= 4;
+
+    return !(reducirMovimiento || pantallaPequena || cpuLimitada);
   }
 }

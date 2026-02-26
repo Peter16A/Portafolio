@@ -15,7 +15,7 @@
 .hanger-localizacion {
   position: absolute;
   left: 0;
-  top: 40%;
+  top: 39%;
   transform: translateY(-50%);
   width: min(20rem, 24vw);
   min-height: 8rem;
@@ -29,11 +29,11 @@
   position: absolute;
   inset: 0;
   margin: 0;
-  padding: 1rem 1.2rem;
+  padding: 1rem 6rem 1rem 1.2rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.14rem;
+  gap: .14rem;
   font-size: 0.85rem;
   line-height: 1.06;
   letter-spacing: 0.01em;
@@ -52,7 +52,7 @@
 
 .bola-digital {
   position: absolute;
-  right: 1rem;
+  right: .8rem;
   top: 50%;
   width: 5.2rem;
   height: 5.2rem;
@@ -152,7 +152,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0.01em;
+  bottom: .01em;
   overflow: hidden;
   pointer-events: none;
 }
@@ -165,12 +165,7 @@
 }
 
 .nombre-pista {
-  position: relative;
   padding-right: 4.8rem;
-}
-
-.nombre-pista-duplicada {
-  position: relative;
 }
 
 .nombre-pista h1 {
@@ -183,7 +178,7 @@
 }
 
 .separador {
-  margin-left: 0.35rem;
+  margin-left: .35rem;
 }
 
 .titulo-accesible {
@@ -210,7 +205,7 @@
 .texto-introduccion {
   position: absolute;
   right: 8.6%;
-  top: 31.5%;
+  top: 33%;
   color: #f1f1f1;
   z-index: 3;
 }
@@ -283,7 +278,7 @@
 .columna-lateral p {
   margin: 0;
   max-width: 19ch;
-  font-size: 0.92rem;
+  font-size: 1.2rem;
   line-height: 1.44;
   color: #242630;
 }
@@ -309,7 +304,7 @@
 .etiqueta {
   display: inline-block;
   margin-bottom: 1.1rem;
-  font-size: 0.72rem;
+  font-size: 0.98rem;
   color: #909090;
   letter-spacing: 0.06em;
   font-weight: 500;
@@ -341,7 +336,7 @@
 }
 
 .fila-trabajo span {
-  font-size: 2.1rem;
+  font-size: 1.3rem;
   color: #262a35;
   line-height: 1;
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
@@ -459,23 +454,7 @@
 }
 
 .seccion-contacto {
-  background: linear-gradient(120deg, #11131a, #1a1d28);
-  color: #f2f2f2;
-  position: relative;
-  overflow: hidden;
-  padding: 7.8rem 0 2.8rem;
-  border-radius: 0.45rem;
-}
-
-.seccion-contacto::before {
-  content: '';
-  position: absolute;
-  top: -8rem;
-  left: -10%;
-  width: 120%;
-  height: 10rem;
-  background: #f3f3f3;
-  border-radius: 0 0 50% 50%;
+  background:linear-gradient(120deg,#11131a,#1a1d28);color:#fff;position:relative;overflow:hidden;padding:7.8rem 0 2.8rem;
 }
 
 .contenedor-contacto {
@@ -486,13 +465,13 @@
 .cabecera-contacto {
   display: grid;
   grid-template-columns: auto auto 1fr;
-  align-items: center;
-  column-gap: 1.1rem;
+  align-items: start;
+  column-gap: 1.4rem;
 }
 
 .avatar-contacto {
-  width: 2.9rem;
-  height: 2.9rem;
+  width: 5.8rem;
+  height: 5.8rem;
   border-radius: 999px;
   object-fit: cover;
 }
@@ -508,7 +487,6 @@
 .flecha-contacto {
   justify-self: end;
   font-size: 1.8rem;
-  opacity: 0.9;
 }
 
 .linea-contacto {

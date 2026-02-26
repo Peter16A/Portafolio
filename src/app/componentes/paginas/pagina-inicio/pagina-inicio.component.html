@@ -81,12 +81,12 @@
     <div class="bloque-trabajos animar-entrada" data-scroll>
       <span class="etiqueta">Proyectos Recientes</span>
 
-      <a class="fila-trabajo animar-lateral" routerLink="/trabajos" *ngFor="let trabajo of trabajosDestacados" data-scroll>
+      <a class="fila-trabajo animar-lateral" [routerLink]="['/trabajos', trabajo.slug]" *ngFor="let trabajo of trabajosDestacados" data-scroll>
         <h2>{{ trabajo.titulo }}</h2>
         <span>{{ trabajo.servicio }}</span>
       </a>
 
-      <a class="boton-mas" routerLink="/trabajos">Más Proyectos <sup>11</sup></a>
+      <a class="boton-mas" routerLink="/trabajos">Más Proyectos <sup>{{ totalProyectos }}</sup></a>
     </div>
   </div>
 </section>
@@ -117,47 +117,4 @@
   </div>
 </section>
 
-<section class="seccion-contacto" aria-label="Contacto" data-scroll-section>
-  <div class="contenedor-contacto animar-entrada" data-scroll>
-    <div class="cabecera-contacto animar-entrada" data-scroll>
-      <img
-        class="avatar-contacto"
-        src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=240&q=80"
-        alt="Avatar Pedro"
-      />
-      <h2>Trabajemos<br />juntos</h2>
-      <span class="flecha-contacto">↙</span>
-    </div>
-
-    <div class="linea-contacto animar-entrada" data-scroll></div>
-
-    <div class="fila-cta-contacto animar-entrada" data-scroll>
-      <a class="cta-contacto" routerLink="/contacto">Contáctame</a>
-    </div>
-
-    <div class="acciones-contacto animar-entrada" data-scroll>
-      <a [href]="'mailto:' + correoContacto">{{ correoContacto }}</a>
-      <a [href]="'tel:' + telefonoEnlace">{{ telefonoVisible }}</a>
-    </div>
-
-    <div class="pie-contacto">
-      <div class="grupo-meta">
-        <span>VERSIÓN</span>
-        <strong>2026 © Edición</strong>
-      </div>
-      <div class="grupo-meta">
-        <span>HORA LOCAL</span>
-        <strong>{{ horaLocalEcuador }}</strong>
-      </div>
-      <div class="grupo-meta redes">
-        <span>SOCIALES</span>
-        <div class="enlaces-redes">
-          <a href="https://www.behance.net/pedroaviles3" target="_blank" rel="noopener noreferrer">Behance</a>
-          <a href="https://www.figma.com/@pedroab1" target="_blank" rel="noopener noreferrer">Figma</a>
-          <a href="https://github.com/Pedro16Xo" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/in/pedro-aviles-baque" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<app-pie-contacto></app-pie-contacto>

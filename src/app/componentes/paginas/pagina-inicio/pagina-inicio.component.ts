@@ -1,10 +1,13 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { proyectosDePrueba } from '../../../datos/proyectos-prueba.datos';
+import { PieContactoComponent } from '../../pie-contacto/pie-contacto.component';
 
 interface TrabajoDestacado {
   titulo: string;
   servicio: string;
+  slug: string;
 }
 
 interface ProyectoGaleria {
@@ -15,24 +18,13 @@ interface ProyectoGaleria {
 @Component({
   selector: 'app-pagina-inicio',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, PieContactoComponent],
   templateUrl: './pagina-inicio.component.html',
   styleUrl: './pagina-inicio.component.css'
 })
-export class PaginaInicioComponent implements OnInit, OnDestroy {
-  correoContacto = 'avilesbaque@gmail.com';
-  telefonoVisible = '+593 99 534 0179';
-  telefonoEnlace = '+593995340179';
-  horaLocalEcuador = '';
-
-  private temporizadorHora?: ReturnType<typeof setInterval>;
-
-  trabajosDestacados: TrabajoDestacado[] = [
-    { titulo: 'TWICE', servicio: 'Interacción y Desarrollo' },
-    { titulo: 'The Damai', servicio: 'Diseño y Desarrollo' },
-    { titulo: 'FABRIC™', servicio: 'Diseño y Desarrollo' },
-    { titulo: 'Aanstekelijk', servicio: 'Diseño y Desarrollo' }
-  ];
+export class PaginaInicioComponent implements OnInit {
+  totalProyectos = proyectosDePrueba.length;
+  trabajosDestacados: TrabajoDestacado[] = [];
 
   proyectosGaleria: ProyectoGaleria[] = [
     {
@@ -73,28 +65,25 @@ export class PaginaInicioComponent implements OnInit, OnDestroy {
   galeriaPistaInferior: ProyectoGaleria[] = [];
 
   ngOnInit(): void {
+    this.inicializarTrabajosDestacados();
     this.inicializarPistasGaleria();
-    this.actualizarHoraLocalEcuador();
-    this.temporizadorHora = setInterval(() => {
-      this.actualizarHoraLocalEcuador();
-    }, 1000);
   }
 
-  ngOnDestroy(): void {
-    if (this.temporizadorHora) {
-      clearInterval(this.temporizadorHora);
-    }
-  }
+  private inicializarTrabajosDestacados(): void {
+    this.trabajosDestacados = [...proyectosDePrueba]
+      .sort((proyectoA, proyectoB) => {
+        if (proyectoB.anio !== proyectoA.anio) {
+          return proyectoB.anio - proyectoA.anio;
+        }
 
-  private actualizarHoraLocalEcuador(): void {
-    const hora = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Guayaquil',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true
-    }).format(new Date());
-
-    this.horaLocalEcuador = `${hora.replace(' AM', ' A.M.').replace(' PM', ' P.M.')} ECT`;
+        return proyectoB.id - proyectoA.id;
+      })
+      .slice(0, 4)
+      .map((proyecto) => ({
+        titulo: proyecto.titulo,
+        servicio: proyecto.servicio,
+        slug: proyecto.slug
+      }));
   }
 
   private inicializarPistasGaleria(): void {

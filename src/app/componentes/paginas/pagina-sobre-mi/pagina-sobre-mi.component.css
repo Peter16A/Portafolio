@@ -204,17 +204,6 @@
   border-radius: 0.45rem;
 }
 
-.seccion-contacto::before {
-  content: '';
-  position: absolute;
-  top: -8rem;
-  left: -10%;
-  width: 120%;
-  height: 10rem;
-  background: #f2f2f2;
-  border-radius: 0 0 50% 50%;
-}
-
 .contenedor-contacto {
   max-width: 1160px;
   margin: 0 auto;
@@ -227,15 +216,16 @@
 .cabecera-contacto {
   display: grid;
   grid-template-columns: auto auto 1fr;
-  align-items: center;
-  column-gap: 1.1rem;
+  align-items: start;
+  column-gap: 1.4rem;
 }
 
 .avatar-contacto {
-  width: 2.9rem;
-  height: 2.9rem;
+  width: 5.8rem;
+  height: 5.8rem;
   border-radius: 999px;
   object-fit: cover;
+  margin-top: .35rem;
 }
 
 .cabecera-contacto h2 {

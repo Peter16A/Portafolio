@@ -1,0 +1,121 @@
+<section class="seccion-detalle" data-scroll-section *ngIf="proyecto as proyectoActual; else estadoNoEncontrado">
+  <div class="contenedor-detalle">
+    <a class="volver-trabajos animar-entrada" routerLink="/trabajos" data-scroll>← Volver a trabajos</a>
+
+    <header class="cabecera-detalle animar-entrada" data-scroll>
+      <h1>{{ proyectoActual.titulo }}</h1>
+      <p>{{ obtenerSubtitulo(proyectoActual) }}</p>
+    </header>
+
+    <section class="resumen-detalle animar-entrada" data-scroll>
+      <div class="columna-meta">
+        <div class="grupo-meta">
+          <span>Mi rol</span>
+          <p *ngFor="let rol of obtenerMiRol(proyectoActual)">{{ rol }}</p>
+        </div>
+
+        <div class="grupo-meta">
+          <span>Herramientas</span>
+          <p *ngFor="let herramienta of obtenerHerramientas(proyectoActual)">{{ herramienta }}</p>
+        </div>
+
+        <div class="grupo-meta">
+          <span>Cronología</span>
+          <p>{{ obtenerCronologia(proyectoActual) }}</p>
+        </div>
+      </div>
+
+      <div class="columna-contenido">
+        <div class="bloque-texto">
+          <span>Descripción</span>
+          <p>{{ obtenerDescripcion(proyectoActual) }}</p>
+        </div>
+
+        <div class="bloque-texto">
+          <span>Contexto</span>
+          <p>{{ obtenerContexto(proyectoActual) }}</p>
+        </div>
+
+        <a
+          class="boton-estudio"
+          [href]="obtenerUrlEstudioCaso(proyectoActual)"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ obtenerTextoBoton(proyectoActual) }}
+        </a>
+      </div>
+    </section>
+
+    <section class="galeria-detalle" aria-label="Galería del proyecto">
+      <div class="grid-galeria">
+        <article class="item-galeria animar-escala" *ngFor="let imagen of obtenerGaleria(proyectoActual)" data-scroll>
+          <img [src]="imagen" [alt]="proyectoActual.titulo" loading="lazy" />
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <section class="footer-case" aria-label="Siguiente proyecto">
+    <div class="footer-case-contenido">
+      <a
+        class="next-case-link animar-entrada"
+        *ngIf="siguienteProyecto as siguiente"
+        [routerLink]="['/trabajos', siguiente.slug]"
+        data-scroll
+      >
+        <div class="next-case-texto">
+          <p>Siguiente caso</p>
+          <h2>{{ siguiente.titulo }}</h2>
+        </div>
+
+        <div class="next-case-imagen-wrap">
+          <div class="next-case-imagen" data-scroll>
+            <img [src]="siguiente.urlImagen" [alt]="siguiente.titulo" loading="lazy" />
+          </div>
+        </div>
+      </a>
+
+      <div class="linea-footer animar-entrada" data-scroll></div>
+
+      <div class="contenedor-boton-footer animar-entrada" data-scroll>
+        <a class="boton-mas boton-todos" routerLink="/trabajos">
+          Todos los proyectos <sup>{{ totalProyectos }}</sup>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-inferior animar-entrada" data-scroll>
+      <div class="meta-footer">
+        <div>
+          <span>VERSIÓN</span>
+          <strong>2026 © Edición</strong>
+        </div>
+        <div>
+          <span>HORA LOCAL</span>
+          <strong>{{ horaLocal }}</strong>
+        </div>
+      </div>
+
+      <div class="sociales-footer">
+        <span>SOCIALES</span>
+        <div class="enlaces-sociales-footer">
+          <a href="https://www.behance.net/pedroaviles3" target="_blank" rel="noopener noreferrer">Behance</a>
+          <a href="https://www.figma.com/@pedroab1" target="_blank" rel="noopener noreferrer">Figma</a>
+          <a href="https://github.com/Pedro16Xo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/pedro-aviles-baque" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<ng-template #estadoNoEncontrado>
+  <section class="seccion-detalle" data-scroll-section>
+    <div class="contenedor-detalle estado-no-encontrado animar-entrada" data-scroll>
+      <h1>Proyecto no encontrado</h1>
+      <p>El proyecto que intentas abrir no existe o fue movido.</p>
+      <a class="volver-trabajos" routerLink="/trabajos">Volver a trabajos</a>
+    </div>
+  </section>
+</ng-template>

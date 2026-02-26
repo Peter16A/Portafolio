@@ -1,0 +1,254 @@
+.seccion-archivo {
+  background: #f2f2f2;
+  color: #17181f;
+  min-height: 100vh;
+  padding-top: 7.4rem;
+}
+
+.contenedor-archivo-pagina {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4.5rem;
+}
+
+.encabezado-archivo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  margin-bottom: 2.3rem;
+}
+
+.volver-trabajos {
+  display: inline-block;
+  text-decoration: none;
+  color: #565d70;
+  font-size: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.encabezado-archivo h1 {
+  margin: 0 0 .8rem;
+  font-size: clamp(2.8rem, 6.5vw, 5.6rem);
+  line-height: .92;
+  letter-spacing: -.03em;
+  font-weight: 500;
+  max-width: 11.5ch;
+}
+
+.encabezado-archivo p {
+  margin: .8rem 0 0;
+  color: #606679;
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  max-width: 42ch;
+}
+
+.listado-archivo {
+  border-bottom: 1px solid #d8d8d8;
+}
+
+.encabezado-lista,
+.fila-proyecto {
+  display: grid;
+  grid-template-columns: minmax(240px, 1.45fr) minmax(180px, .9fr) minmax(240px, 1fr) minmax(70px, .4fr);
+  gap: 1rem;
+  align-items: center;
+}
+
+.encabezado-lista {
+  color: #9fa39f;
+  font-size: .95rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid #d8d8d8;
+}
+
+.fila-proyecto {
+  text-decoration: none;
+  color: inherit;
+  min-height: 8.8rem;
+  border-bottom: 1px solid #d8d8d8;
+  transition: background-color 220ms ease, transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fila-proyecto:hover {
+  background: rgba(23, 24, 31, .03);
+  transform: translateX(8px);
+}
+
+.fila-proyecto h3 {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 3.45rem);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.fila-proyecto span,
+.fila-proyecto strong {
+  font-size: 1.7rem;
+  color: #2f3137;
+  font-weight: 400;
+}
+
+.fila-proyecto strong {
+  color: #252730;
+}
+
+.seccion-contacto {
+  background: linear-gradient(120deg, #11131a, #1a1d28);
+  color: #f2f2f2;
+  position: relative;
+  overflow: hidden;
+  padding: 7.8rem 0 2.8rem;
+  border-radius: .45rem;
+}
+
+.contenedor-contacto {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.cabecera-contacto {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: start;
+  column-gap: 1.4rem;
+}
+
+.avatar-contacto {
+  width: 5.8rem;
+  height: 5.8rem;
+  border-radius: 999px;
+  object-fit: cover;
+  margin-top: .35rem;
+}
+
+.cabecera-contacto h2 {
+  margin: 0;
+  font-size: clamp(3.4rem, 6.9vw, 6.4rem);
+  line-height: .98;
+  letter-spacing: -.035em;
+  font-weight: 400;
+}
+
+.flecha-contacto {
+  justify-self: end;
+  font-size: 1.8rem;
+  opacity: .9;
+}
+
+.linea-contacto {
+  margin-top: 2.6rem;
+  height: 1px;
+  background: rgba(240, 240, 240, .2);
+}
+
+.fila-cta-contacto {
+  position: relative;
+  height: 0;
+}
+
+.cta-contacto {
+  position: absolute;
+  right: 6.5rem;
+  top: -4.3rem;
+  width: 9.1rem;
+  height: 9.1rem;
+  border-radius: 999px;
+  background: #4d63ff;
+  color: #eceffd;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.acciones-contacto {
+  margin-top: 3.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+}
+
+.acciones-contacto a {
+  color: #f3f3f3;
+  text-decoration: none;
+  border: 1px solid #3f4456;
+  border-radius: 999px;
+  padding: .85rem 1.7rem;
+  font-size: 1.55rem;
+}
+
+.pie-contacto {
+  margin-top: 7rem;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: end;
+  gap: 2.8rem;
+}
+
+.grupo-meta span {
+  display: block;
+  margin-bottom: .7rem;
+  color: #888d9f;
+  font-size: .84rem;
+  letter-spacing: .04em;
+}
+
+.grupo-meta strong {
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.grupo-meta.redes {
+  justify-self: end;
+}
+
+.enlaces-redes {
+  display: flex;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.enlaces-redes a {
+  color: #f2f2f2;
+  text-decoration: none;
+  font-size: 1.55rem;
+}
+
+@media (max-width: 1024px) {
+  .encabezado-lista,
+  .fila-proyecto {
+    grid-template-columns: 1fr;
+    gap: .5rem;
+    padding: 1rem 0;
+  }
+
+  .encabezado-lista {
+    display: none;
+  }
+
+  .fila-proyecto span,
+  .fila-proyecto strong {
+    font-size: 1.1rem;
+  }
+
+  .cta-contacto {
+    right: 0;
+  }
+
+  .pie-contacto {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .grupo-meta.redes {
+    justify-self: start;
+  }
+}

@@ -1,0 +1,32 @@
+<section class="seccion-archivo" data-scroll-section>
+  <div class="contenedor-archivo-pagina">
+    <header class="encabezado-archivo animar-entrada" data-scroll>
+      <a class="volver-trabajos" routerLink="/trabajos">← Volver a trabajos</a>
+      <h1 class="animar-reveal" data-scroll><span>Archivo de proyectos</span></h1>
+      <p>Todos los proyectos ordenados desde el más reciente al más antiguo.</p>
+    </header>
+
+    <section class="listado-archivo animar-entrada" aria-label="Archivo completo de proyectos" data-scroll>
+      <header class="encabezado-lista">
+        <span>CLIENTE</span>
+        <span>UBICACIÓN</span>
+        <span>SERVICIOS</span>
+        <span>AÑO</span>
+      </header>
+
+      <a
+        class="fila-proyecto animar-lateral"
+        *ngFor="let proyecto of proyectosOrdenados; trackBy: rastrearPorId"
+        [routerLink]="['/trabajos', proyecto.slug]"
+        data-scroll
+      >
+        <h3>{{ proyecto.titulo }}</h3>
+        <span>{{ proyecto.ubicacion }}</span>
+        <span>{{ proyecto.servicio }}</span>
+        <strong>{{ proyecto.anio }}</strong>
+      </a>
+    </section>
+  </div>
+</section>
+
+<app-pie-contacto></app-pie-contacto>

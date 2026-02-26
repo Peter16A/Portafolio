@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { proyectosDePrueba } from '../../../datos/proyectos-prueba.datos';
 import { Proyecto } from '../../../modelos/proyecto.modelo';
+import { PieContactoComponent } from '../../pie-contacto/pie-contacto.component';
 import { TarjetaProyectoComponent } from '../../tarjeta-proyecto/tarjeta-proyecto.component';
 
 type FiltroProyecto = 'Todos' | 'Diseño' | 'Desarrollo';
@@ -11,35 +12,15 @@ type VistaProyectos = 'lista' | 'tarjetas';
 @Component({
   selector: 'app-pagina-trabajos',
   standalone: true,
-  imports: [CommonModule, RouterLink, TarjetaProyectoComponent],
+  imports: [CommonModule, RouterLink, TarjetaProyectoComponent, PieContactoComponent],
   templateUrl: './pagina-trabajos.component.html',
   styleUrl: './pagina-trabajos.component.css'
 })
-export class PaginaTrabajosComponent implements OnInit, OnDestroy {
-  correoContacto = 'avilesbaque@gmail.com';
-  telefonoVisible = '+593 99 534 0179';
-  telefonoEnlace = '+593995340179';
-  horaLocalEcuador = '';
-
-  private temporizadorHora?: ReturnType<typeof setInterval>;
-
+export class PaginaTrabajosComponent {
   filtros: FiltroProyecto[] = ['Todos', 'Diseño', 'Desarrollo'];
   filtroSeleccionado: FiltroProyecto = 'Todos';
   vistaSeleccionada: VistaProyectos = 'lista';
   proyectos: Proyecto[] = proyectosDePrueba;
-
-  ngOnInit(): void {
-    this.actualizarHoraLocalEcuador();
-    this.temporizadorHora = setInterval(() => {
-      this.actualizarHoraLocalEcuador();
-    }, 1000);
-  }
-
-  ngOnDestroy(): void {
-    if (this.temporizadorHora) {
-      clearInterval(this.temporizadorHora);
-    }
-  }
 
   seleccionarFiltro(filtro: FiltroProyecto): void {
     this.filtroSeleccionado = filtro;
@@ -56,33 +37,42 @@ export class PaginaTrabajosComponent implements OnInit, OnDestroy {
 
   obtenerTotalPorFiltro(filtro: FiltroProyecto): number {
     if (filtro === 'Todos') {
-      return this.proyectos.length;
+      return this.proyectosDestacados.length;
     }
 
-    return this.proyectos.filter((proyecto) => proyecto.categoria === filtro).length;
+    return this.proyectosDestacados.filter((proyecto) => proyecto.categoria === filtro).length;
   }
 
   get proyectosFiltrados(): Proyecto[] {
+    const listaBase = this.proyectosDestacados;
+
     if (this.filtroSeleccionado === 'Todos') {
-      return this.proyectos;
+      return listaBase;
     }
 
-    return this.proyectos.filter((proyecto) => proyecto.categoria === this.filtroSeleccionado);
+    return listaBase.filter((proyecto) => proyecto.categoria === this.filtroSeleccionado);
+  }
+
+  get totalProyectos(): number {
+    return this.proyectosOrdenadosPorFecha.length;
+  }
+
+  get proyectosDestacados(): Proyecto[] {
+    return this.proyectosOrdenadosPorFecha.slice(0, 10);
+  }
+
+  private get proyectosOrdenadosPorFecha(): Proyecto[] {
+    return [...this.proyectos].sort((proyectoA, proyectoB) => {
+      if (proyectoB.anio !== proyectoA.anio) {
+        return proyectoB.anio - proyectoA.anio;
+      }
+
+      return proyectoB.id - proyectoA.id;
+    });
   }
 
   rastrearPorId(_indice: number, proyecto: Proyecto): number {
     return proyecto.id;
-  }
-
-  private actualizarHoraLocalEcuador(): void {
-    const hora = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Guayaquil',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true
-    }).format(new Date());
-
-    this.horaLocalEcuador = `${hora.replace(' AM', ' A.M.').replace(' PM', ' P.M.')} ECT`;
   }
 
   private notificarActualizacionContenido(): void {
