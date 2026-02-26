@@ -403,9 +403,124 @@ button.boton-vista:focus {
 	margin: 3.6rem auto 0;
 }
 
+.seccion-hero .bola-digital {
+	background: radial-gradient(circle at 35% 30%, #b8bdc3 0%, #a9afb6 65%, #9ea4ac 100%);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.seccion-hero .bola-digital::before,
+.seccion-hero .bola-digital::after {
+	display: none;
+}
+
+.seccion-hero .globo {
+	inset: 0 !important;
+	border: none !important;
+	animation: none !important;
+}
+
+.seccion-hero .globo-wrap {
+	display: none !important;
+}
+
+.seccion-hero .icono-planeta {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	z-index: 3;
+}
+
+.seccion-hero .icono-planeta svg {
+	width: 3.9rem !important;
+	height: 3.9rem !important;
+	filter: none;
+	animation: giro-planeta 5.8s linear infinite;
+}
+
+.seccion-hero .icono-planeta svg circle {
+	fill: transparent !important;
+	stroke: #f2f2f2 !important;
+	stroke-width: 1.9 !important;
+}
+
+.seccion-hero .icono-planeta svg path {
+	fill: none !important;
+	stroke: #f2f2f2 !important;
+	stroke-width: 1.3 !important;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+@keyframes giro-planeta {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
 .seccion-galeria {
 	padding: 0 0 8.5rem;
 	overflow: hidden;
+}
+
+.seccion-sobre-mi .bloque-skills h2,
+.seccion-sobre-mi .bloque-software h2 {
+	margin: 0;
+	font-size: clamp(2.7rem, 5.1vw, 5.3rem);
+	line-height: 1;
+	letter-spacing: -0.03em;
+	font-weight: 500;
+}
+
+.seccion-sobre-mi .grid-skills {
+	margin: 2.6rem 0 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: 3.8rem;
+	row-gap: 1.25rem;
+}
+
+.seccion-sobre-mi .grid-skills li {
+	font-size: clamp(1.35rem, 1.85vw, 2rem);
+	line-height: 1.2;
+	color: #3f3f44;
+}
+
+.seccion-sobre-mi .grid-software {
+	margin-top: 2.4rem;
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 2.4rem 1.9rem;
+}
+
+.seccion-sobre-mi .item-software {
+	min-width: 0;
+}
+
+.seccion-sobre-mi .item-software img {
+	width: 4rem;
+	height: 4rem;
+	object-fit: contain;
+	display: block;
+}
+
+.seccion-sobre-mi .item-software h3 {
+	margin: 1rem 0 0.45rem;
+	font-size: clamp(1.15rem, 1.45vw, 1.5rem);
+	line-height: 1.2;
+	font-weight: 600;
+}
+
+.seccion-sobre-mi .item-software p {
+	margin: 0;
+	font-size: clamp(0.9rem, 1.05vw, 1.08rem);
+	color: #76777d;
+	line-height: 1.25;
 }
 
 .contenedor-galeria-horizontal {
@@ -541,6 +656,15 @@ button.boton-vista:focus {
 	.etiqueta {
 		font-size: 1.15rem;
 	}
+
+	.seccion-sobre-mi .grid-skills {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 2rem;
+	}
+
+	.seccion-sobre-mi .grid-software {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
 }
 
 @media (max-width: 700px) {
@@ -574,6 +698,21 @@ button.boton-vista:focus {
 	.item-galeria {
 		flex-basis: clamp(220px, 72vw, 320px);
 	}
+
+	.seccion-sobre-mi .grid-skills {
+		grid-template-columns: 1fr;
+		row-gap: 1rem;
+	}
+
+	.seccion-sobre-mi .grid-software {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.8rem 1rem;
+	}
+
+	.seccion-sobre-mi .item-software img {
+		width: 3.4rem;
+		height: 3.4rem;
+	}
 }
 
 @media (max-width: 980px) {
@@ -583,6 +722,11 @@ button.boton-vista:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.seccion-hero .bola-digital::after,
+	.seccion-hero .icono-planeta {
+		animation: none;
+	}
+
 	.bloque-trabajos .fila-trabajo,
 	.listado-proyectos .fila-proyecto {
 		transition-delay: 0ms !important;

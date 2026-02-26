@@ -15,9 +15,17 @@
   margin: 0;
   max-width: 11ch;
   font-size: clamp(2.8rem, 7vw, 6.1rem);
-  line-height: 0.92;
+  line-height: 1;
   letter-spacing: -0.03em;
   font-weight: 500;
+}
+
+.encabezado-trabajos h1.animar-reveal {
+  overflow: visible;
+}
+
+.encabezado-trabajos h1.animar-reveal > span {
+  padding-bottom: 0.08em;
 }
 
 .barra-controles {

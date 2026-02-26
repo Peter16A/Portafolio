@@ -139,11 +139,6 @@
   border-top: 1px solid rgba(227, 237, 255, 0.45);
 }
 
-.hanger-localizacion:hover .globo {
-  transform: rotate(10deg);
-  transition: transform 240ms ease;
-}
-
 .hanger-localizacion:hover .bola-digital {
   filter: drop-shadow(0 8px 14px rgba(9, 14, 27, 0.24));
 }
