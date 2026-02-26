@@ -107,6 +107,17 @@ export const proyectosDePrueba: Proyecto[] = [
     anio: 2020,
     urlImagen: 'https://images.unsplash.com/photo-1483058712412-4245e9b90334?auto=format&fit=crop&w=1200&q=80',
     enlace: 'https://example.com/proyecto/andy-hardy'
+  },
+   {
+    id: 9,
+    slug: 'the-creative',
+    titulo: 'The Creative',
+    categoria: 'Diseño',
+    ubicacion: 'Australia',
+    servicio: 'Diseño y Desarrollo',
+    anio: 2020,
+    urlImagen: 'https://images.unsplash.com/photo-1483058712412-4245e9b90334?auto=format&fit=crop&w=1200&q=80',
+    enlace: 'https://example.com/proyecto/the-creative'
   }
 ];
 

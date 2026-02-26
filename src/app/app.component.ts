@@ -452,7 +452,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       'a.cta-contacto',
       'button.boton-filtro',
       'button.boton-vista',
-      'button.boton-archivo',
+      'a.boton-archivo',
       'button.boton-enviar'
     ].join(',');
 
