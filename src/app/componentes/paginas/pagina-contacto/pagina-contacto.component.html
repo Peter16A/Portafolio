@@ -1,0 +1,121 @@
+<section class="seccion-contacto" aria-label="Contacto" data-scroll-section>
+  <div class="contenedor-contacto animar-entrada" data-scroll>
+    <div class="layout-contacto animar-entrada" data-scroll>
+      <div class="columna-principal animar-entrada" data-scroll>
+        <header class="hero-contacto animar-entrada" data-scroll>
+          <h1>Comencemos un proyecto juntos</h1>
+        </header>
+
+        <form class="formulario-contacto animar-entrada" [formGroup]="formularioContacto" (ngSubmit)="enviarFormulario()" aria-label="Formulario de contacto" data-scroll novalidate>
+          <div class="fila-formulario" [class.campo-invalido]="esCampoInvalido('nombre')" [class.campo-contenido]="campoTieneContenido('nombre')">
+            <span class="indice-campo">01</span>
+            <label>
+              <span class="etiqueta-campo">¿Cómo te llamas?</span>
+              <input type="text" name="nombre" formControlName="nombre" placeholder="John Doe *" required />
+            </label>
+          </div>
+
+          <div class="fila-formulario" [class.campo-invalido]="esCampoInvalido('correo')" [class.campo-contenido]="campoTieneContenido('correo')">
+            <span class="indice-campo">02</span>
+            <label>
+              <span class="etiqueta-campo">¿Cuál es tu correo?</span>
+              <input type="email" name="correo" formControlName="correo" placeholder="john@doe.com *" required />
+            </label>
+          </div>
+
+          <div class="fila-formulario" [class.campo-invalido]="esCampoInvalido('organizacion')" [class.campo-contenido]="campoTieneContenido('organizacion')">
+            <span class="indice-campo">03</span>
+            <label>
+              <span class="etiqueta-campo">¿Cómo se llama tu organización?</span>
+              <input type="text" name="organizacion" formControlName="organizacion" placeholder="John &amp; Doe ® *" required />
+            </label>
+          </div>
+
+          <div class="fila-formulario" [class.campo-invalido]="esCampoInvalido('servicios')" [class.campo-contenido]="campoTieneContenido('servicios')">
+            <span class="indice-campo">04</span>
+            <label>
+              <span class="etiqueta-campo">¿Qué servicios estás buscando?</span>
+              <input type="text" name="servicios" formControlName="servicios" placeholder="Diseño web, desarrollo web ... *" required />
+            </label>
+          </div>
+
+          <div class="fila-formulario fila-mensaje" [class.campo-invalido]="esCampoInvalido('mensaje')" [class.campo-contenido]="campoTieneContenido('mensaje')">
+            <span class="indice-campo">05</span>
+            <label>
+              <span class="etiqueta-campo">Tu mensaje</span>
+              <textarea
+                name="mensaje"
+                formControlName="mensaje"
+                rows="4"
+                placeholder="Hola Pedro, ¿puedes ayudarme con ... *"
+                required
+              ></textarea>
+            </label>
+          </div>
+
+          <div class="fila-envio">
+            <div class="linea-envio"></div>
+            <button class="boton-enviar" type="submit" [disabled]="estadoEnvio === 'sending'">
+              {{ estadoEnvio === 'sending' ? 'Enviando...' : '¡Enviar!' }}
+            </button>
+          </div>
+
+          <p class="mensaje-envio" [class.exito]="estadoEnvio === 'success'" [class.error]="estadoEnvio === 'error'" aria-live="polite">
+            {{ mensajeEnvio }}
+          </p>
+        </form>
+      </div>
+
+      <aside class="columna-lateral animar-entrada" aria-label="Detalles de contacto" data-scroll>
+        <img
+          class="avatar-contacto"
+          src="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=240&q=80"
+          alt="Avatar de contacto"
+        />
+        <span class="flecha-lateral" aria-hidden="true">↘</span>
+
+        <div class="bloque-lateral">
+          <span class="titulo-bloque">DETALLES DE CONTACTO</span>
+          <a [href]="'mailto:' + correoContacto">{{ correoContacto }}</a>
+          <a [href]="'tel:' + telefonoEnlace">{{ telefonoVisible }}</a>
+        </div>
+
+        <div class="bloque-lateral">
+          <span class="titulo-bloque">DETALLES PROFESIONALES</span>
+          <p>Pedro Avilés Baque</p>
+          <p>Ubicación: Ecuador</p>
+        </div>
+
+        <div class="bloque-lateral">
+          <span class="titulo-bloque">SOCIALES</span>
+          <div class="enlaces-lateral">
+            <a href="https://www.behance.net/pedroaviles3" target="_blank" rel="noopener noreferrer">Behance</a>
+            <a href="https://www.figma.com/@pedroab1" target="_blank" rel="noopener noreferrer">Figma</a>
+            <a href="https://github.com/Pedro16Xo" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/pedro-aviles-baque" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="pie-contacto">
+      <div class="grupo-meta">
+        <span>VERSIÓN</span>
+        <strong>2026 © Edición</strong>
+      </div>
+      <div class="grupo-meta">
+        <span>HORA LOCAL</span>
+        <strong>{{ horaLocalEcuador }}</strong>
+      </div>
+      <div class="grupo-meta redes">
+        <span>SOCIALES</span>
+        <div class="enlaces-redes">
+          <a href="https://www.behance.net/pedroaviles3" target="_blank" rel="noopener noreferrer">Behance</a>
+          <a href="https://www.figma.com/@pedroab1" target="_blank" rel="noopener noreferrer">Figma</a>
+          <a href="https://github.com/Pedro16Xo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/pedro-aviles-baque" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</section>

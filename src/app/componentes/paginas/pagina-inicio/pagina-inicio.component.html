@@ -1,0 +1,163 @@
+<section class="seccion-hero" aria-label="Presentación principal" data-scroll-section>
+  <div class="hero-contenido">
+    <a class="hanger-localizacion animar-entrada" href="https://maps.google.com" target="_blank" rel="noopener noreferrer" data-scroll>
+      <p>
+        <span>Localizado</span>
+        <span>en el</span>
+        <span>Ecuador</span>
+      </p>
+
+      <svg viewBox="0 0 300 121" aria-hidden="true">
+        <path d="M239.633657,0 C272.770742,0 299.633657,26.862915 299.633657,60 C299.633657,93.137085 272.770742,120 239.633657,120 L0,120 L0,0 L239.633657,0 Z M239.633657,18.7755102 C216.866,18.7755102 198.409167,37.232343 198.409167,60 C198.409167,82.767657 216.866,101.22449 239.633657,101.22449 C262.401314,101.22449 280.858147,82.767657 280.858147,60 C280.858147,37.232343 262.401314,18.7755102 239.633657,18.7755102 Z"></path>
+      </svg>
+
+      <div class="bola-digital" aria-hidden="true">
+        <div class="brillo"></div>
+        <div class="globo">
+          <span class="icono-planeta" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <circle cx="12" cy="12" r="8.8"></circle>
+              <path d="M6.8 11.4c1.2-1.2 2.1-1.5 3.1-1.2.9.2 1.4.9 2.1 1.2.8.3 1.7 0 2.5.2.8.2 1.6.9 1.9 1.8.2.6.1 1.3-.3 1.8-.4.5-1 .8-1.7.9-.9.2-1.8.1-2.6-.2-.9-.4-1.6-1-2.5-1.3-.8-.3-1.8-.2-2.5-.6-.8-.5-1.1-1.3-1-2.2.1-.2.4-.3 1-.4Z"></path>
+              <path d="M12.2 4.3c.9.2 1.8.8 2.3 1.6.3.5.4 1.1.2 1.6-.2.6-.8 1-1.5 1.1-.8.1-1.6-.2-2.2-.8-.5-.5-.8-1.1-.8-1.8 0-.9.9-1.9 2-1.7Z"></path>
+              <path d="M7.4 15.9c.5.2.9.6 1.2 1 .2.4.2.9 0 1.3-.2.4-.6.8-1.1.9-.5.1-1-.1-1.3-.5-.4-.5-.4-1.2-.1-1.8.2-.5.8-1.1 1.3-.9Z"></path>
+            </svg>
+          </span>
+          <div class="globo-wrap">
+            <div class="circulo"></div>
+            <div class="circulo"></div>
+            <div class="circulo"></div>
+            <div class="circulo-horizontal"></div>
+            <div class="circulo-horizontal-medio"></div>
+          </div>
+        </div>
+      </div>
+    </a>
+
+    <img
+      class="imagen-perfil"
+      src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=1200&q=80"
+      alt="Dennis Snellenberg"
+      data-scroll
+    />
+
+    <div class="texto-introduccion animar-lateral" data-scroll>
+      <span class="flecha">↘</span>
+      <p>Ingeniero de Software<br />Diseñador &amp; Desarrollador</p>
+    </div>
+
+    <div class="nombre-grande" aria-hidden="true">
+      <div class="nombre-carril">
+        <div class="nombre-pista">
+          <h1>Pedro Aviles<span class="separador">—</span></h1>
+        </div>
+        <div class="nombre-pista nombre-pista-duplicada">
+          <h1>Pedro Aviles<span class="separador">—</span></h1>
+        </div>
+      </div>
+    </div>
+    <h1 class="titulo-accesible">Pedro Aviles</h1>
+  </div>
+</section>
+
+<section class="seccion-intro" aria-label="Resumen y trabajos recientes" data-scroll-section>
+  <div class="contenedor-intro animar-entrada" data-scroll>
+    <div class="intro-superior animar-entrada" data-scroll>
+      <p class="texto-grande animar-reveal" data-scroll>
+        <span>
+          Ayudando a las marcas a destacarse en la era digital. 
+          Juntos estableceremos el nuevo status quo. Sin tonterías, siempre a la vanguardia.
+        </span>
+      </p>
+
+      <div class="columna-lateral">
+        <p>
+          La combinación de mi pasión por el diseño, código e interacción me posiciona en un lugar único
+          en el mundo del diseño web.
+        </p>
+        <a class="boton-redondo" routerLink="/sobre-mi">Sobre mí</a>
+      </div>
+    </div>
+
+    <div class="bloque-trabajos animar-entrada" data-scroll>
+      <span class="etiqueta">Proyectos Recientes</span>
+
+      <a class="fila-trabajo animar-lateral" routerLink="/trabajos" *ngFor="let trabajo of trabajosDestacados" data-scroll>
+        <h2>{{ trabajo.titulo }}</h2>
+        <span>{{ trabajo.servicio }}</span>
+      </a>
+
+      <a class="boton-mas" routerLink="/trabajos">Más Proyectos <sup>11</sup></a>
+    </div>
+  </div>
+</section>
+
+<section class="seccion-galeria" aria-label="Galería de proyectos" data-scroll-section>
+  <div class="contenedor-galeria-horizontal">
+    <div class="fila-galeria-horizontal fila-uno" data-scroll data-scroll-direction="horizontal" data-scroll-speed="-1.4">
+      <div
+        class="item-galeria animar-escala"
+        *ngFor="let proyecto of galeriaPistaSuperior"
+        [attr.aria-label]="proyecto.titulo"
+        data-scroll
+      >
+        <img [src]="proyecto.imagen" [alt]="proyecto.titulo" loading="lazy" />
+      </div>
+    </div>
+
+    <div class="fila-galeria-horizontal fila-dos" data-scroll data-scroll-direction="horizontal" data-scroll-speed="1.4">
+      <div
+        class="item-galeria animar-escala"
+        *ngFor="let proyecto of galeriaPistaInferior"
+        [attr.aria-label]="proyecto.titulo"
+        data-scroll
+      >
+        <img [src]="proyecto.imagen" [alt]="proyecto.titulo" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="seccion-contacto" aria-label="Contacto" data-scroll-section>
+  <div class="contenedor-contacto animar-entrada" data-scroll>
+    <div class="cabecera-contacto animar-entrada" data-scroll>
+      <img
+        class="avatar-contacto"
+        src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=240&q=80"
+        alt="Avatar Pedro"
+      />
+      <h2>Trabajemos<br />juntos</h2>
+      <span class="flecha-contacto">↙</span>
+    </div>
+
+    <div class="linea-contacto animar-entrada" data-scroll></div>
+
+    <div class="fila-cta-contacto animar-entrada" data-scroll>
+      <a class="cta-contacto" routerLink="/contacto">Contáctame</a>
+    </div>
+
+    <div class="acciones-contacto animar-entrada" data-scroll>
+      <a [href]="'mailto:' + correoContacto">{{ correoContacto }}</a>
+      <a [href]="'tel:' + telefonoEnlace">{{ telefonoVisible }}</a>
+    </div>
+
+    <div class="pie-contacto">
+      <div class="grupo-meta">
+        <span>VERSIÓN</span>
+        <strong>2026 © Edición</strong>
+      </div>
+      <div class="grupo-meta">
+        <span>HORA LOCAL</span>
+        <strong>{{ horaLocalEcuador }}</strong>
+      </div>
+      <div class="grupo-meta redes">
+        <span>SOCIALES</span>
+        <div class="enlaces-redes">
+          <a href="https://www.behance.net/pedroaviles3" target="_blank" rel="noopener noreferrer">Behance</a>
+          <a href="https://www.figma.com/@pedroab1" target="_blank" rel="noopener noreferrer">Figma</a>
+          <a href="https://github.com/Pedro16Xo" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/pedro-aviles-baque" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

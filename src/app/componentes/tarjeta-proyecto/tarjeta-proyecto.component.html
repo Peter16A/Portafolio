@@ -1,0 +1,15 @@
+<article class="tarjeta-proyecto animar-escala" data-scroll>
+  <a class="enlace-imagen" [href]="proyecto.enlace" target="_blank" rel="noopener noreferrer">
+    <div class="contenedor-imagen">
+      <img [src]="proyecto.urlImagen" [alt]="proyecto.titulo" loading="lazy" />
+    </div>
+  </a>
+
+  <div class="contenido-tarjeta">
+    <h3>{{ proyecto.titulo }}</h3>
+    <div class="meta">
+      <span>{{ proyecto.categoria }}</span>
+      <span>{{ proyecto.anio }}</span>
+    </div>
+  </div>
+</article>
