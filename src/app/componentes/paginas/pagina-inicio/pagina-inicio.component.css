@@ -343,54 +343,6 @@
   }
 }
 
-@media (max-width: 700px) {
-  .seccion-hero {
-    min-height: 92vh;
-  }
-
-  .hanger-localizacion {
-    left: 0.8rem;
-    top: 32%;
-    width: min(15.5rem, 48vw);
-  }
-
-  .hanger-localizacion p {
-    font-size: 0.72rem;
-    padding: 0.75rem 0.95rem;
-  }
-
-  .bola-digital {
-    width: 4rem;
-    height: 4rem;
-    left: 79.88%;
-  }
-
-  .imagen-perfil {
-    width: min(84vw, 380px);
-  }
-
-  .texto-introduccion {
-    right: 1rem;
-    top: 15%;
-  }
-
-  .texto-introduccion p {
-    font-size: 1.45rem;
-  }
-
-  .nombre-grande {
-    left: 0;
-    bottom: 0;
-    right: 0;
-  }
-
-  .nombre-pista h1 {
-    font-size: clamp(3.6rem, 14.5vw, 5.9rem);
-    line-height: 0.96;
-  }
-
-}
-
 @media (prefers-reduced-motion: reduce) {
   .nombre-carril {
     animation: none;
