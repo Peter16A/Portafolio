@@ -1,7 +1,7 @@
 <section class="seccion-archivo" data-scroll-section>
   <div class="contenedor-archivo-pagina">
     <header class="encabezado-archivo animar-entrada" data-scroll>
-      <a class="volver-trabajos" routerLink="/trabajos">← Volver a trabajos</a>
+      <a class="volver-trabajos" routerLink="/trabajos" [queryParams]="parametrosRetorno">← Volver a trabajos</a>
       <h1 class="animar-reveal" data-scroll><span>Archivo de proyectos</span></h1>
       <p>Todos los proyectos ordenados desde el más reciente al más antiguo.</p>
     </header>
@@ -18,6 +18,7 @@
         class="fila-proyecto animar-lateral"
         *ngFor="let proyecto of proyectosOrdenados; trackBy: rastrearPorId"
         [routerLink]="['/trabajos', proyecto.slug]"
+        [queryParams]="parametrosRetorno"
         data-scroll
       >
         <h3>{{ proyecto.titulo }}</h3>

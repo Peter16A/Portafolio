@@ -17,8 +17,10 @@ export class PaginaDetalleProyectoComponent implements OnInit, OnDestroy {
   totalProyectos = proyectosDePrueba.length;
   horaLocal = '';
   siguienteProyecto?: Proyecto;
+  parametrosRetorno: { filtro?: 'Todos' | 'Diseño' | 'Desarrollo'; vista?: 'lista' | 'tarjetas' } = {};
 
   private suscripcionRuta?: Subscription;
+  private suscripcionQuery?: Subscription;
   private temporizadorHora?: ReturnType<typeof setInterval>;
 
   constructor(private route: ActivatedRoute) {}
@@ -35,10 +37,21 @@ export class PaginaDetalleProyectoComponent implements OnInit, OnDestroy {
       this.siguienteProyecto = this.proyecto ? this.obtenerSiguienteProyecto(this.proyecto) : undefined;
       this.notificarActualizacionScroll();
     });
+
+    this.suscripcionQuery = this.route.queryParamMap.subscribe((parametros) => {
+      const filtro = parametros.get('filtro');
+      const vista = parametros.get('vista');
+
+      this.parametrosRetorno = {
+        filtro: filtro === 'Todos' || filtro === 'Diseño' || filtro === 'Desarrollo' ? filtro : undefined,
+        vista: vista === 'lista' || vista === 'tarjetas' ? vista : undefined
+      };
+    });
   }
 
   ngOnDestroy(): void {
     this.suscripcionRuta?.unsubscribe();
+    this.suscripcionQuery?.unsubscribe();
     if (this.temporizadorHora) {
       clearInterval(this.temporizadorHora);
     }

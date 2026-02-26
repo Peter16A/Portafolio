@@ -60,6 +60,7 @@
         class="fila-proyecto animar-lateral"
         *ngFor="let proyecto of proyectosFiltrados; trackBy: rastrearPorId"
         [routerLink]="['/trabajos', proyecto.slug]"
+        [queryParams]="parametrosNavegacion"
         data-scroll
       >
         <h3>{{ proyecto.titulo }}</h3>
@@ -75,13 +76,14 @@
           class="animar-escala"
           *ngFor="let proyecto of proyectosFiltrados; trackBy: rastrearPorId"
           [proyecto]="proyecto"
+          [queryParamsRetorno]="parametrosNavegacion"
           data-scroll
         ></app-tarjeta-proyecto>
       </div>
     </ng-template>
 
     <div class="contenedor-archivo animar-entrada" data-scroll>
-      <a class="boton-archivo" routerLink="/archivo">
+      <a class="boton-archivo" routerLink="/archivo" [queryParams]="parametrosNavegacion">
         Archivo <sup>{{ totalProyectos }}</sup>
       </a>
     </div>

@@ -77,24 +77,7 @@
   color: inherit;
 }
 
-.boton-filtro.activo:hover {
-  background-color: #17181f;
-  color: #f2f2f2;
-  border-color: #17181f;
-}
-
-.boton-filtro.activo:focus,
-.boton-filtro.activo:focus-visible,
-.boton-filtro.activo:active {
-  background-color: #17181f;
-  color: #f2f2f2;
-  border-color: #17181f;
-  box-shadow: none;
-}
-
-.boton-filtro.activo::before,
-.boton-filtro.activo:hover::before,
-.boton-filtro.activo:active::before {
+.boton-filtro.activo::before {
   transform: translateY(120%) !important;
 }
 
@@ -166,21 +149,6 @@
   border-color: #17181f;
 }
 
-.boton-vista.activo:hover {
-  background: #17181f;
-  border-color: #17181f;
-  outline: none;
-  box-shadow: none;
-}
-
-.boton-vista.activo:focus,
-.boton-vista.activo:focus-visible,
-.boton-vista.activo:active {
-  background: #17181f;
-  border-color: #17181f;
-  box-shadow: none;
-}
-
 .boton-vista[aria-pressed='true'],
 .boton-vista[aria-pressed='true']:hover,
 .boton-vista[aria-pressed='true']:focus,
@@ -193,17 +161,7 @@
 }
 
 .boton-vista[aria-pressed='true']::before,
-.boton-vista[aria-pressed='true']:hover::before,
-.boton-vista[aria-pressed='true']:focus::before,
-.boton-vista[aria-pressed='true']:active::before {
-  display: none !important;
-}
-
-.boton-vista.activo::before,
-.boton-vista.activo:hover::before,
-.boton-vista.activo:active::before,
-.boton-vista.activo:focus::before,
-.boton-vista.activo:focus-visible::before {
+.boton-vista.activo::before {
   display: none !important;
 }
 

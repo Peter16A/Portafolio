@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { proyectosDePrueba } from '../../../datos/proyectos-prueba.datos';
 import { Proyecto } from '../../../modelos/proyecto.modelo';
 import { PieContactoComponent } from '../../pie-contacto/pie-contacto.component';
@@ -16,20 +17,48 @@ type VistaProyectos = 'lista' | 'tarjetas';
   templateUrl: './pagina-trabajos.component.html',
   styleUrl: './pagina-trabajos.component.css'
 })
-export class PaginaTrabajosComponent {
+export class PaginaTrabajosComponent implements OnInit, OnDestroy {
   filtros: FiltroProyecto[] = ['Todos', 'Diseño', 'Desarrollo'];
   filtroSeleccionado: FiltroProyecto = 'Todos';
-  vistaSeleccionada: VistaProyectos = 'lista';
+  vistaSeleccionada: VistaProyectos = 'tarjetas';
   proyectos: Proyecto[] = proyectosDePrueba;
+  parametrosNavegacion: { filtro?: FiltroProyecto; vista?: VistaProyectos } = {};
+
+  private suscripcionParametros?: Subscription;
+
+  constructor(private route: ActivatedRoute, private router: Router) {}
+
+  ngOnInit(): void {
+    this.suscripcionParametros = this.route.queryParamMap.subscribe((parametros) => {
+      const filtro = parametros.get('filtro');
+      const vista = parametros.get('vista');
+
+      if (filtro === 'Todos' || filtro === 'Diseño' || filtro === 'Desarrollo') {
+        this.filtroSeleccionado = filtro;
+      }
+
+      if (vista === 'lista' || vista === 'tarjetas') {
+        this.vistaSeleccionada = vista;
+      }
+
+      this.actualizarParametrosNavegacion();
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.suscripcionParametros?.unsubscribe();
+  }
 
   seleccionarFiltro(filtro: FiltroProyecto): void {
     this.filtroSeleccionado = filtro;
+    this.actualizarRutaConEstado();
     this.limpiarFocoControles();
     this.notificarActualizacionContenido();
   }
 
   seleccionarVista(vista: VistaProyectos): void {
     this.vistaSeleccionada = vista;
+    this.actualizarRutaConEstado();
     this.limpiarFocoControles();
     this.notificarActualizacionContenido();
     this.solicitarReinicioScroll();
@@ -106,5 +135,21 @@ export class PaginaTrabajosComponent {
     requestAnimationFrame(() => {
       window.dispatchEvent(new Event('app-scroll-reinit'));
     });
+  }
+
+  private actualizarRutaConEstado(): void {
+    this.actualizarParametrosNavegacion();
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: this.parametrosNavegacion,
+      replaceUrl: true
+    });
+  }
+
+  private actualizarParametrosNavegacion(): void {
+    this.parametrosNavegacion = {
+      filtro: this.filtroSeleccionado,
+      vista: this.vistaSeleccionada
+    };
   }
 }

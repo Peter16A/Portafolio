@@ -1,5 +1,5 @@
 <article class="tarjeta-proyecto animar-escala" data-scroll>
-  <a class="enlace-imagen" [routerLink]="['/trabajos', proyecto.slug]">
+  <a class="enlace-imagen" [routerLink]="['/trabajos', proyecto.slug]" [queryParams]="queryParamsRetorno">
     <div class="contenedor-imagen">
       <img [src]="proyecto.urlImagen" [alt]="proyecto.titulo" loading="lazy" />
     </div>

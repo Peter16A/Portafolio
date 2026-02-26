@@ -40,7 +40,26 @@ export const proyectosDePrueba: Proyecto[] = [
     servicio: 'Diseño y Desarrollo',
     anio: 2024,
     urlImagen: 'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=80',
-    enlace: 'https://example.com/proyecto/the-damai'
+    detalle: {
+      subtitulo: 'Aplicación conceptual de entrega con Pruebas ux',
+      descripcion:
+        'holaaaaaaaaaaaaaaaaa',
+      contexto:
+        'D AJMA urante el pedido, la persona puede jugar trivia personalizada y obtener créditos para su siguiente orden.',
+      miRol: ['Diseñador de producto', 'Desarrollador de Webflow', 'Investigador UX'],
+      herramientas: ['Figma', 'Notion', 'Webflow', 'Hotjar', 'Lookback'],
+      cronologia: 'Febrero de 2024',
+      urlEstudioCaso: 'https://www.notion.so/',
+      textoBotonEstudio: 'Leer estudio de caso',
+      galeria: [
+        '/Image/original-3301079672549d007c74c7cbce004e85.webp',
+        '/Image/original-78e260f9e244eaebecb6c4298a2528d9.webp',
+        '/Image/original-969f3bac7bc986f1a0421b54ff6e32d2.webp',
+        '/Image/original-bc3aecb075a30cf4ae71a10bb0a9fcc0.webp',
+        '/Image/308a2ed3a5bef88d6955e2737543e110.webp',
+        '/Image/3276a44dfc1c7d2bcccfd6871b23d2e5.webp'
+      ]
+    }
   },
   {
     id: 3,

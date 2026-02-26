@@ -1,6 +1,6 @@
 <section class="seccion-detalle" data-scroll-section *ngIf="proyecto as proyectoActual; else estadoNoEncontrado">
   <div class="contenedor-detalle">
-    <a class="volver-trabajos animar-entrada" routerLink="/trabajos" data-scroll>← Volver a trabajos</a>
+    <a class="volver-trabajos animar-entrada" routerLink="/trabajos" [queryParams]="parametrosRetorno" data-scroll>← Volver a trabajos</a>
 
     <header class="cabecera-detalle animar-entrada" data-scroll>
       <h1>{{ proyectoActual.titulo }}</h1>
@@ -62,6 +62,7 @@
         class="next-case-link animar-entrada"
         *ngIf="siguienteProyecto as siguiente"
         [routerLink]="['/trabajos', siguiente.slug]"
+        [queryParams]="parametrosRetorno"
         data-scroll
       >
         <div class="next-case-texto">
@@ -79,7 +80,7 @@
       <div class="linea-footer animar-entrada" data-scroll></div>
 
       <div class="contenedor-boton-footer animar-entrada" data-scroll>
-        <a class="boton-mas boton-todos" routerLink="/trabajos">
+        <a class="boton-mas boton-todos" routerLink="/trabajos" [queryParams]="parametrosRetorno">
           Todos los proyectos <sup>{{ totalProyectos }}</sup>
         </a>
       </div>
@@ -115,7 +116,7 @@
     <div class="contenedor-detalle estado-no-encontrado animar-entrada" data-scroll>
       <h1>Proyecto no encontrado</h1>
       <p>El proyecto que intentas abrir no existe o fue movido.</p>
-      <a class="volver-trabajos" routerLink="/trabajos">Volver a trabajos</a>
+      <a class="volver-trabajos" routerLink="/trabajos" [queryParams]="parametrosRetorno">Volver a trabajos</a>
     </div>
   </section>
 </ng-template>

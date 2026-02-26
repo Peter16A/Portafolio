@@ -117,17 +117,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
 
   @HostListener('window:app-scroll-reinit')
   alSolicitarReinicioScroll(): void {
-    this.programarReinicioScrollSuave(false, this.posicionScrollActual, true);
-  }
-
-  @HostListener('window:wheel')
-  alUsarRueda(): void {
-    this.reactivarScrollSuaveSiHaceFalta();
-  }
-
-  @HostListener('window:touchstart')
-  alIniciarToque(): void {
-    this.reactivarScrollSuaveSiHaceFalta();
+    this.programarReinicioScrollSuave(false, this.posicionScrollActual, false);
   }
 
   @HostListener('window:resize')
@@ -154,13 +144,13 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       this.desplazamientoSuave?.stop();
       return;
     }
-    this.desplazamientoSuave?.start();
+    this.reanudarScrollDespuesDeCerrarMenu();
   }
 
   cerrarMenu(): void {
     this.menuAbierto = false;
     document.body.style.overflow = '';
-    this.desplazamientoSuave?.start();
+    this.reanudarScrollDespuesDeCerrarMenu();
   }
 
   esRutaActiva(ruta: string): boolean {
@@ -200,19 +190,19 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     this.desplazamientoSuave = new LocomotiveScroll({
       el: this.contenedorScroll.nativeElement,
       smooth: true,
-      lerp: 0.038,
-      multiplier: 0.92,
+      lerp: 0.03,
+      multiplier: 1,
       touchMultiplier: 1.12,
       tablet: {
         smooth: true,
-        lerp: 0.038,
-        multiplier: 0.92,
+        lerp: 0.03,
+        multiplier: 1,
         touchMultiplier: 1.12
       },
       smartphone: {
         smooth: true,
-        lerp: 0.038,
-        multiplier: 0.92,
+        lerp: 0.03,
+        multiplier: 1,
         touchMultiplier: 1.12
       }
     });
@@ -256,12 +246,10 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    if (!document.documentElement.classList.contains('has-scroll-smooth')) {
-      this.reinicializarScrollSuave();
-      return;
-    }
-
     this.desplazamientoSuave.start();
+    if (!document.documentElement.classList.contains('has-scroll-smooth')) {
+      this.desplazamientoSuave.update();
+    }
     this.actualizarScrollSuave(restablecerPosicion, posicionObjetivo);
     this.vincularCargaImagenes();
   }
@@ -291,15 +279,22 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   }
 
   private reactivarScrollSuaveSiHaceFalta(): void {
-    if (typeof document === 'undefined') {
+    if (typeof document === 'undefined' || !this.usarScrollSuave) {
       return;
     }
 
-    this.desplazamientoSuave?.start();
-    this.desplazamientoSuave?.update();
+    if (!this.desplazamientoSuave) {
+      this.inicializarScrollSuave();
+      return;
+    }
 
     if (!document.documentElement.classList.contains('has-scroll-smooth')) {
       this.reinicializarScrollSuave();
+      return;
+    }
+
+    if (!this.menuAbierto) {
+      this.desplazamientoSuave.start();
     }
   }
 
@@ -318,7 +313,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       }
 
       this.reactivarScrollSuaveSiHaceFalta();
-    }, 12000);
+    }, 18000);
   }
 
   private actualizarScrollSuave(restablecerPosicion: boolean, posicionObjetivo: number = 0): void {
@@ -335,7 +330,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     this.habilitarRepeticionAnimaciones();
     this.limpiarTemporizadoresActualizacion();
 
-    const retrasos = [80, 300, 900, 1800];
+    const retrasos = [120, 520];
     retrasos.forEach((retraso, indice) => {
       const temporizador = setTimeout(() => {
         this.desplazamientoSuave?.update();
@@ -542,15 +537,29 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     return url.split('#')[0].split('?')[0] || '/';
   }
 
+  private reanudarScrollDespuesDeCerrarMenu(): void {
+    if (typeof document !== 'undefined') {
+      const elementoActivo = document.activeElement;
+      if (elementoActivo instanceof HTMLElement) {
+        elementoActivo.blur();
+      }
+    }
+
+    requestAnimationFrame(() => {
+      this.desplazamientoSuave?.start();
+      this.desplazamientoSuave?.update();
+      this.reactivarScrollSuaveSiHaceFalta();
+    });
+  }
+
   private debeUsarScrollSuave(): boolean {
     if (typeof window === 'undefined') {
       return false;
     }
 
     const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const pantallaPequena = window.innerWidth < 900;
-    const cpuLimitada = (window.navigator.hardwareConcurrency ?? 8) <= 4;
+    const pantallaPequena = window.innerWidth < 700;
 
-    return !(reducirMovimiento || pantallaPequena || cpuLimitada);
+    return !(reducirMovimiento || pantallaPequena);
   }
 }
