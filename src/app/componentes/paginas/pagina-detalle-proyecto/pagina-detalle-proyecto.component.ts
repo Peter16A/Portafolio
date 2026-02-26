@@ -122,7 +122,7 @@ export class PaginaDetalleProyectoComponent implements OnInit, OnDestroy {
     }
 
     requestAnimationFrame(() => {
-      window.dispatchEvent(new Event('app-scroll-reinit'));
+      window.dispatchEvent(new Event('app-scroll-top'));
       window.dispatchEvent(new Event('app-content-updated'));
     });
   }

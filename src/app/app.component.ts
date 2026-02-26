@@ -120,6 +120,11 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     this.programarReinicioScrollSuave(false, this.posicionScrollActual, false);
   }
 
+  @HostListener('window:app-scroll-top')
+  alSolicitarScrollArriba(): void {
+    this.programarReinicioScrollSuave(true, 0, false);
+  }
+
   @HostListener('window:resize')
   alRedimensionarVentana(): void {
     const siguienteModoScrollSuave = this.debeUsarScrollSuave();
