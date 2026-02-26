@@ -37,35 +37,35 @@ export class PaginaInicioComponent implements OnInit, OnDestroy {
   proyectosGaleria: ProyectoGaleria[] = [
     {
       titulo: 'Startpoint',
-      imagen: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80'
+      imagen: '/Image/original-3301079672549d007c74c7cbce004e85.webp'
     },
     {
       titulo: 'Powertrain Timeline',
-      imagen: 'https://images.unsplash.com/photo-1542296332-2e4473faf563?auto=format&fit=crop&w=1200&q=80'
+      imagen: '/Image/original-78e260f9e244eaebecb6c4298a2528d9.webp'
     },
     {
       titulo: 'Best Smile',
-      imagen: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80'
+      imagen: '/Image/original-43ddb92af226d5692dc78e70f91ce9f1.gif'
     },
     {
       titulo: 'Pulse',
-      imagen: 'https://images.unsplash.com/photo-1620121478247-ec786b9be2fa?auto=format&fit=crop&w=1200&q=80'
+      imagen: '/Image/original-bc3aecb075a30cf4ae71a10bb0a9fcc0.webp'
     },
     {
       titulo: 'Ecommerce',
-      imagen: 'https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=1200&q=80'
+      imagen: '/Image/videoframe_10981.png'
     },
     {
       titulo: 'Editorial',
-      imagen: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80'
+      imagen: '/Image/large-thumbnail20231227-639-18vvh7w.gif'
     },
     {
       titulo: 'Dope Shop',
-      imagen: 'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80'
+      imagen: '/Image/3276a44dfc1c7d2bcccfd6871b23d2e5.webp'
     },
     {
       titulo: 'Chiara',
-      imagen: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1200&q=80'
+      imagen: '/Image/Frame%201.jpg'
     }
   ];
 
