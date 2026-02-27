@@ -5,30 +5,25 @@ export interface SoftwareItem {
 }
 
 export const SKILLS_SOBRE_MI: string[] = [
-  'UX/UI Design',
-  'Information architecture',
-  'Design thinking',
-  'UX Research',
-  'Design systems',
-  'Lean UX',
-  'Interaction design',
-  'Pixel perfect',
-  'Agile',
-  'Microinteractions',
-  'Prototyping'
+  'Diseño UX/UI',
+  'Desarrollo Front-end',
+  'Prototipado Interactivo',
+  'Investigación y Pruebas de Usabilidad',
+  'Gestión de Proyectos',
+  'Documentación Técnica',
 ];
 
 export const SOFTWARE_SOBRE_MI: SoftwareItem[] = [
-  { nombre: 'Figma', categoria: 'UX/UI', icono: 'https://cdn.simpleicons.org/figma/F24E1E' },
-  { nombre: 'Sketch', categoria: 'UX/UI', icono: 'https://cdn.simpleicons.org/sketch/F7B500' },
-  { nombre: 'After Effects', categoria: 'Microinteractions', icono: 'https://cdn.simpleicons.org/adobeaftereffects/9999FF' },
-  { nombre: 'Zeplin', categoria: 'Dev handoff', icono: 'https://cdn.simpleicons.org/zeplin/FDBD39' },
-  { nombre: 'FigJam', categoria: 'Ideation', icono: 'https://cdn.simpleicons.org/figjam/9B51E0' },
-  { nombre: 'Notion', categoria: 'Planning', icono: 'https://cdn.simpleicons.org/notion/111111' },
-  { nombre: 'Webflow', categoria: 'Web creation', icono: 'https://cdn.simpleicons.org/webflow/146EF5' },
-  { nombre: 'Lookback', categoria: 'User tests', icono: 'https://cdn.simpleicons.org/lookback/FF305B' },
-  { nombre: 'Jira', categoria: 'Sprints', icono: 'https://cdn.simpleicons.org/jira/1868DB' },
-  { nombre: 'Confluence', categoria: 'Documentation', icono: 'https://cdn.simpleicons.org/confluence/0052CC' },
+  { nombre: 'Figma', categoria: 'UX/UI', icono: 'https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg' },
+  { nombre: 'Maze', categoria: 'Test de Usabilidad', icono: 'https://cdn.simpleicons.org/maze/000000' },
+  { nombre: 'CapCut', categoria: 'Edición de Video', icono: 'https://vectorseek.com/wp-content/uploads/2023/07/Capcut-Logo-Png-Vector.svg-.png' },
+  { nombre: 'Canva', categoria: 'Diseño Gráfico', icono: 'https://logo-teka.com/wp-content/uploads/2025/09/canva-icon-logo.svg' },
+  { nombre: 'FigJam', categoria: 'Ideación', icono: 'https://media.tekpon.com/2024/07/FigJam-logo.webp' },
+  { nombre: 'Notion', categoria: 'Planificación', icono: 'https://cdn.simpleicons.org/notion/111111' },
+  { nombre: 'Webflow', categoria: 'Creación Web', icono: 'https://cdn.simpleicons.org/webflow/146EF5' },
+  { nombre: 'Miro', categoria: 'User tests', icono: 'https://cdn.simpleicons.org/miro/000000' },
+  { nombre: 'Flutter', categoria: 'Desarrollo Mobile', icono: 'https://cdn.simpleicons.org/flutter/00B4D8' },
+  { nombre: 'Visual Studio Code', categoria: 'Creación de sitio web', icono: 'https://images.icon-icons.com/2107/PNG/512/file_type_vscode_icon_130084.png' },
   { nombre: 'Rotato', categoria: 'Mockups', icono: 'https://cdn.simpleicons.org/rotaryinternational/004B87' },
-  { nombre: 'Analytics', categoria: 'Data', icono: 'https://cdn.simpleicons.org/googleanalytics/E37400' }
+  { nombre: 'GitHub', categoria: 'Control de Versiones', icono: 'https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png' }
 ];
