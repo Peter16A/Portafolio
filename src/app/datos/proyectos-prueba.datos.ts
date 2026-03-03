@@ -3,32 +3,31 @@ import { Proyecto } from '../modelos/proyecto.modelo';
 export const proyectosDePrueba: Proyecto[] = [
   {
     id: 1,
-    slug: 'take-out',
-    titulo: 'Take-Out',
-    categoria: 'Desarrollo',
-    ubicacion: 'Estados Unidos',
-    servicio: 'Proyecto conceptual',
+    slug: 'gestfin-app-financiera',
+    titulo: 'GestFin',
+    categoria: 'Diseño',
+    ubicacion: 'Guayaquil, Ecuador',
+    servicio: 'Design Sprint / Proyecto de Estudio',
     anio: 2026,
-    urlImagen: '/Image/original-3301079672549d007c74c7cbce004e85.webp',
+    urlImagen: '/Image/ProyectoGestFin/Portada.png', // Cambia esto por la ruta de tu imagen real
     detalle: {
-      subtitulo: 'Aplicación conceptual de entrega con gamificación',
+      subtitulo: 'Aplicación intuitiva para la gestión financiera personal',
       descripcion:
-        'Un concepto de aplicación de entrega de alimentos con trivia personalizada y servicio exprés.',
+        'Una herramienta digital diseñada para ayudar a las personas a tomar el control de su presupuesto mensual, adaptándose tanto a ingresos fijos como variables.',
       contexto:
-        'Diseñé esta experiencia para reducir la fricción de precios altos y largos tiempos de espera: durante el pedido, la persona puede jugar trivia personalizada y obtener créditos para su siguiente orden.',
-      miRol: ['Diseñador de producto', 'Desarrollador de Webflow'],
-      herramientas: ['Figma', 'Notion', 'Webflow'],
-      cronologia: 'Febrero de 2024',
-      urlEstudioCaso: 'https://www.notion.so/',
-      textoBotonEstudio: 'Leer estudio de caso',
+        'A través de un Design Sprint remoto de 5 días, identifiqué que la principal frustración de los usuarios era la inflexibilidad de las apps actuales frente a los gastos imprevistos. Diseñé GestFin para reducir el estrés económico mediante una interfaz simplificada, categorización rápida y visualización de datos sin fricción.',
+      miRol: ['Facilitador / Decisor', 'Diseñador UX/UI'],
+      herramientas: ['Figma', 'Notion', 'Miro'],
+      cronologia: 'Febrero - Marzo 2026',
+      urlEstudioCaso: 'https://www.notion.so/Caso-de-Estudio-App-de-Gesti-n-Financiera-Personal-3187145a0212800aa3bde9a341033f3c?source=copy_link', // Aquí irá tu link de Behance
+      textoBotonEstudio: 'Ver caso de estudio',
       galeria: [
-        '/Image/original-3301079672549d007c74c7cbce004e85.webp',
-        '/Image/original-78e260f9e244eaebecb6c4298a2528d9.webp',
-        '/Image/original-969f3bac7bc986f1a0421b54ff6e32d2.webp',
-        '/Image/original-bc3aecb075a30cf4ae71a10bb0a9fcc0.webp',
-        '/Image/308a2ed3a5bef88d6955e2737543e110.webp',
-        '/Image/3276a44dfc1c7d2bcccfd6871b23d2e5.webp'
-      ]
+        '/Image/ProyectoGestFin/Slice 1.png',
+        '/Image/ProyectoGestFin/Slice 2.png',
+        '/Image/ProyectoGestFin/Slice 3.png',
+        '/Image/ProyectoGestFin/Slice 4.png',
+        '/Image/ProyectoGestFin/Slice 5.png'
+      ] 
     }
   },
   {
