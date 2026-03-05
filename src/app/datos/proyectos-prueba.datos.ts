@@ -30,34 +30,30 @@ export const proyectosDePrueba: Proyecto[] = [
       ] 
     }
   },
-  {
+    {
     id: 2,
-    slug: 'the-damai',
-    titulo: 'The Damai',
+    slug: 'second-style-app-alquiler',
+    titulo: 'Second Style',
     categoria: 'Diseño',
-    ubicacion: 'Bali, Indonesia',
-    servicio: 'Diseño y Desarrollo',
+    ubicacion: 'Guayaquil, Ecuador', 
+    servicio: 'Design Thinking / Proyecto de Estudio',
     anio: 2024,
-    urlImagen: 'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=80',
+    urlImagen: '/Image/ProyectoSecondStyle/Portada.png', 
     detalle: {
-      subtitulo: 'Aplicación conceptual de entrega con Pruebas ux',
+      subtitulo: 'App móvil de alquiler de ropa de segunda mano',
       descripcion:
-        'holaaaaaaaaaaaaaaaaa',
+        'Una plataforma diseñada para promover la moda sostenible y reducir el desperdicio textil, permitiendo a los usuarios explorar y alquilar prendas temporalmente.',
       contexto:
-        'D AJMA urante el pedido, la persona puede jugar trivia personalizada y obtener créditos para su siguiente orden.',
-      miRol: ['Diseñador de producto', 'Desarrollador de Webflow', 'Investigador UX'],
-      herramientas: ['Figma', 'Notion', 'Webflow', 'Hotjar', 'Lookback'],
-      cronologia: 'Febrero de 2024',
-      urlEstudioCaso: 'https://www.notion.so/',
-      textoBotonEstudio: 'Leer estudio de caso',
+        'Mediante investigación cualitativa y cuantitativa, descubrí que la principal motivación de los usuarios es el ahorro y la sostenibilidad, pero se frenan por miedos sobre la higiene y el ajuste de tallas. Diseñé Second Style integrando filtros avanzados, descripciones detalladas de estado/talla y un flujo claro de devolución para brindar total seguridad y confianza.',
+      miRol: ['UX/UI Designer', 'UX Researcher'],
+      herramientas: ['Figma', 'Maze', 'Miro', 'Canva'], 
+      cronologia: '2024',
+      urlEstudioCaso: 'https://www.notion.so/Caso-de-Estudio-App-Alquiler-de-Ropa-de-Segunda-Mano-31a7145a021280e7a5aad93b435bc1a6?source=copy_link', 
+      textoBotonEstudio: 'Ver caso de estudio en Notion',
       galeria: [
-        '/Image/original-3301079672549d007c74c7cbce004e85.webp',
-        '/Image/original-78e260f9e244eaebecb6c4298a2528d9.webp',
-        '/Image/original-969f3bac7bc986f1a0421b54ff6e32d2.webp',
-        '/Image/original-bc3aecb075a30cf4ae71a10bb0a9fcc0.webp',
-        '/Image/308a2ed3a5bef88d6955e2737543e110.webp',
-        '/Image/3276a44dfc1c7d2bcccfd6871b23d2e5.webp'
-      ]
+        '/Image/ProyectoSecondStyle/Frame 3.png',
+        '/Image/ProyectoSecondStyle/simple.png'
+      ] 
     }
   },
   {
