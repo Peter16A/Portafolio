@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { obtenerProyectoPorSlug, proyectosDePrueba } from '../../../datos/proyectos-prueba.datos';
 import { Proyecto } from '../../../modelos/proyecto.modelo';
+import { obtenerHoraLocalEcuador } from '../../../utilidades/hora-local.util';
 
 @Component({
   selector: 'app-pagina-detalle-proyecto',
@@ -209,14 +210,7 @@ export class PaginaDetalleProyectoComponent implements OnInit, OnDestroy {
   }
 
   private actualizarHoraLocal(): void {
-    const hora = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Guayaquil',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true
-    }).format(new Date());
-
-    this.horaLocal = `${hora.replace(' AM', ' A.M.').replace(' PM', ' P.M.')} ECT`;
+    this.horaLocal = obtenerHoraLocalEcuador();
   }
 
   private notificarActualizacionScroll(): void {

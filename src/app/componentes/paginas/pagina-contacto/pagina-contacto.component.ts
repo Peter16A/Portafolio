@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
+import { obtenerHoraLocalEcuador } from '../../../utilidades/hora-local.util';
 
 @Component({
   selector: 'app-pagina-contacto',
@@ -99,13 +100,6 @@ export class PaginaContactoComponent implements OnInit, OnDestroy {
   }
 
   private actualizarHoraLocalEcuador(): void {
-    const hora = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Guayaquil',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true
-    }).format(new Date());
-
-    this.horaLocalEcuador = `${hora.replace(' AM', ' A.M.').replace(' PM', ' P.M.')} ECT`;
+    this.horaLocalEcuador = obtenerHoraLocalEcuador();
   }
 }

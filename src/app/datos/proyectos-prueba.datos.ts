@@ -66,7 +66,7 @@ export const proyectosDePrueba: Proyecto[] = [
     ubicacion: 'Reino Unido',
     servicio: 'Diseño y Desarrollo',
     anio: 2023,
-    urlImagen: 'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80',
+    urlImagen: '/Image/Mockups GestFin/Mockup2.jpg',
     enlace: 'https://example.com/proyecto/fabric'
   },
   {

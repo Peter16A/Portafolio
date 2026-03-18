@@ -9,7 +9,10 @@
   display: block;
   text-decoration: none;
   color: inherit;
-  background-color: var(--marco-color, #e4e4e4);
+  background:
+    radial-gradient(120% 95% at 12% 50%, var(--ambient-left, #e4e4e4) 0%, rgba(0, 0, 0, 0) 70%),
+    radial-gradient(120% 95% at 88% 50%, var(--ambient-right, #e4e4e4) 0%, rgba(0, 0, 0, 0) 70%),
+    var(--ambient-base, var(--marco-color, #e4e4e4));
   padding: clamp(0.75rem, 1.2vw, 1.1rem);
   border-radius: 0.35rem;
   transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 340ms ease;
@@ -18,21 +21,30 @@
 .contenedor-imagen {
   overflow: hidden;
   border-radius: 0.2rem;
-  background-color: #ededed;
+  background:
+    radial-gradient(130% 100% at 15% 50%, color-mix(in srgb, var(--ambient-left, #ededed) 72%, #ffffff 28%) 0%, rgba(0, 0, 0, 0) 75%),
+    radial-gradient(130% 100% at 85% 50%, color-mix(in srgb, var(--ambient-right, #ededed) 72%, #ffffff 28%) 0%, rgba(0, 0, 0, 0) 75%),
+    color-mix(in srgb, var(--ambient-base, #ededed) 78%, #ffffff 22%);
   aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .contenedor-imagen img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
   display: block;
   transform: scale(1);
-  transition: transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: transform 500ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 .tarjeta-proyecto:hover .contenedor-imagen img {
-  transform: scale(1.06);
+  transform: scale(1.015);
 }
 
 .tarjeta-proyecto:hover {

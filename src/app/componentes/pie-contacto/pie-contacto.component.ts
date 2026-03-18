@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { obtenerHoraLocalEcuador } from '../../utilidades/hora-local.util';
 
 @Component({
   selector: 'app-pie-contacto',
@@ -30,13 +31,6 @@ export class PieContactoComponent implements OnInit, OnDestroy {
   }
 
   private actualizarHoraLocalEcuador(): void {
-    const hora = new Intl.DateTimeFormat('en-US', {
-      timeZone: 'America/Guayaquil',
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: true
-    }).format(new Date());
-
-    this.horaLocalEcuador = `${hora.replace(' AM', ' A.M.').replace(' PM', ' P.M.')} ECT`;
+    this.horaLocalEcuador = obtenerHoraLocalEcuador();
   }
 }
