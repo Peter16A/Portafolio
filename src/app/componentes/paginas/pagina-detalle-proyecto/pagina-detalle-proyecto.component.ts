@@ -18,6 +18,7 @@ export class PaginaDetalleProyectoComponent implements OnInit, OnDestroy {
   horaLocal = '';
   siguienteProyecto?: Proyecto;
   parametrosRetorno: { filtro?: 'Todos' | 'Diseño' | 'Desarrollo'; vista?: 'lista' | 'tarjetas' } = {};
+  private ambienteGaleriaPorIndice: Record<number, { base: string; izquierda: string; derecha: string }> = {};
 
   private suscripcionRuta?: Subscription;
   private suscripcionQuery?: Subscription;
@@ -34,6 +35,7 @@ export class PaginaDetalleProyectoComponent implements OnInit, OnDestroy {
     this.suscripcionRuta = this.route.paramMap.subscribe((parametros) => {
       const slug = parametros.get('slug') ?? '';
       this.proyecto = obtenerProyectoPorSlug(slug);
+      this.ambienteGaleriaPorIndice = {};
       this.siguienteProyecto = this.proyecto ? this.obtenerSiguienteProyecto(this.proyecto) : undefined;
       this.notificarActualizacionScroll();
     });
@@ -93,6 +95,107 @@ export class PaginaDetalleProyectoComponent implements OnInit, OnDestroy {
 
   obtenerGaleria(proyecto: Proyecto): string[] {
     return proyecto.detalle?.galeria?.length ? proyecto.detalle.galeria : [proyecto.urlImagen];
+  }
+
+  obtenerEstilosBloqueImagen(proyecto: Proyecto, indice: number): Record<string, string> {
+    const ambienteActual = this.ambienteGaleriaPorIndice[indice];
+    const colorPredeterminado = '#070a12';
+
+    return {
+      '--ambient-base': ambienteActual?.base ?? colorPredeterminado,
+      '--ambient-left': ambienteActual?.izquierda ?? colorPredeterminado,
+      '--ambient-right': ambienteActual?.derecha ?? colorPredeterminado
+    };
+  }
+
+  actualizarFondoAmbiental(evento: Event, indice: number): void {
+    if (typeof document === 'undefined') {
+      return;
+    }
+
+    const imagen = evento.target as HTMLImageElement | null;
+    if (!imagen || !imagen.complete || !imagen.naturalWidth || !imagen.naturalHeight) {
+      return;
+    }
+
+    const canvas = document.createElement('canvas');
+    const ladoMuestra = 26;
+    canvas.width = ladoMuestra;
+    canvas.height = ladoMuestra;
+
+    const contexto = canvas.getContext('2d', { willReadFrequently: true });
+    if (!contexto) {
+      return;
+    }
+
+    try {
+      contexto.drawImage(imagen, 0, 0, ladoMuestra, ladoMuestra);
+      const datos = contexto.getImageData(0, 0, ladoMuestra, ladoMuestra).data;
+
+      const colorBase = this.calcularColorPromedio(datos, ladoMuestra, 0, ladoMuestra);
+      const colorIzquierda = this.calcularColorPromedio(datos, ladoMuestra, 0, Math.floor(ladoMuestra * 0.45));
+      const colorDerecha = this.calcularColorPromedio(datos, ladoMuestra, Math.ceil(ladoMuestra * 0.55), ladoMuestra);
+
+      this.ambienteGaleriaPorIndice[indice] = {
+        base: this.aRgbCss(this.ajustarColor(colorBase, 0.56, 0.92)),
+        izquierda: this.aRgbCss(this.ajustarColor(colorIzquierda, 0.8, 1.05)),
+        derecha: this.aRgbCss(this.ajustarColor(colorDerecha, 0.8, 1.05))
+      };
+    } catch {
+      // Keep manual/default color when browser blocks pixel reading.
+    }
+  }
+
+  private calcularColorPromedio(
+    data: Uint8ClampedArray,
+    dimension: number,
+    inicioX: number,
+    finX: number
+  ): [number, number, number] {
+    let r = 0;
+    let g = 0;
+    let b = 0;
+    let total = 0;
+
+    for (let y = 0; y < dimension; y += 1) {
+      for (let x = inicioX; x < finX; x += 1) {
+        const indice = (y * dimension + x) * 4;
+        const alfa = data[indice + 3];
+        if (alfa < 24) {
+          continue;
+        }
+
+        r += data[indice];
+        g += data[indice + 1];
+        b += data[indice + 2];
+        total += 1;
+      }
+    }
+
+    if (!total) {
+      return [7, 10, 18];
+    }
+
+    return [Math.round(r / total), Math.round(g / total), Math.round(b / total)];
+  }
+
+  private ajustarColor(
+    color: [number, number, number],
+    intensidad: number,
+    saturacion: number
+  ): [number, number, number] {
+    const gris = (color[0] + color[1] + color[2]) / 3;
+    const saturado = color.map((canal) => gris + (canal - gris) * saturacion) as [number, number, number];
+
+    return saturado.map((canal) => this.limitColor(canal * intensidad)) as [number, number, number];
+  }
+
+  private aRgbCss([r, g, b]: [number, number, number]): string {
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+
+  private limitColor(valor: number): number {
+    return Math.max(0, Math.min(255, Math.round(valor)));
   }
 
   private obtenerSiguienteProyecto(proyectoActual: Proyecto): Proyecto {

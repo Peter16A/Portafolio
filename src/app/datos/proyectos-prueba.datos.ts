@@ -9,7 +9,7 @@ export const proyectosDePrueba: Proyecto[] = [
     ubicacion: 'Guayaquil, Ecuador',
     servicio: 'Design Sprint / Proyecto de Estudio',
     anio: 2026,
-    urlImagen: '/Image/ProyectoGestFin/Portada.png', // Cambia esto por la ruta de tu imagen real
+    urlImagen: '/Image/Mockups GestFin/Presentacion.jpg',
     detalle: {
       subtitulo: 'Aplicación intuitiva para la gestión financiera personal',
       descripcion:
@@ -19,26 +19,27 @@ export const proyectosDePrueba: Proyecto[] = [
       miRol: ['Facilitador / Decisor', 'Diseñador UX/UI'],
       herramientas: ['Figma', 'Notion', 'Miro'],
       cronologia: 'Febrero - Marzo 2026',
-      urlEstudioCaso: 'https://www.notion.so/Caso-de-Estudio-App-de-Gesti-n-Financiera-Personal-3187145a0212800aa3bde9a341033f3c?source=copy_link', // Aquí irá tu link de Behance
+      urlEstudioCaso:
+        'https://www.notion.so/Caso-de-Estudio-App-de-Gesti-n-Financiera-Personal-3187145a0212800aa3bde9a341033f3c?source=copy_link',
       textoBotonEstudio: 'Ver caso de estudio',
       galeria: [
-        '/Image/ProyectoGestFin/Slice 1.png',
-        '/Image/ProyectoGestFin/Slice 2.png',
-        '/Image/ProyectoGestFin/Slice 3.png',
-        '/Image/ProyectoGestFin/Slice 4.png',
-        '/Image/ProyectoGestFin/Slice 5.png'
-      ] 
+        '/Image/Mockups GestFin/Presentacion.jpg',
+        '/Image/Mockups GestFin/Mockup1.jpg',
+        '/Image/Mockups GestFin/Guia de estilo.jpg',
+        '/Image/Mockups GestFin/Mockup2.jpg',
+        '/Image/Mockups GestFin/Brand Identity.png'
+      ]
     }
   },
-    {
+  {
     id: 2,
     slug: 'second-style-app-alquiler',
     titulo: 'Second Style',
     categoria: 'Diseño',
-    ubicacion: 'Guayaquil, Ecuador', 
+    ubicacion: 'Guayaquil, Ecuador',
     servicio: 'Design Thinking / Proyecto de Estudio',
     anio: 2024,
-    urlImagen: '/Image/ProyectoSecondStyle/Portada.png', 
+    urlImagen: '/Image/ProyectoSecondStyle/Portada.png',
     detalle: {
       subtitulo: 'App móvil de alquiler de ropa de segunda mano',
       descripcion:
@@ -46,14 +47,15 @@ export const proyectosDePrueba: Proyecto[] = [
       contexto:
         'Mediante investigación cualitativa y cuantitativa, descubrí que la principal motivación de los usuarios es el ahorro y la sostenibilidad, pero se frenan por miedos sobre la higiene y el ajuste de tallas. Diseñé Second Style integrando filtros avanzados, descripciones detalladas de estado/talla y un flujo claro de devolución para brindar total seguridad y confianza.',
       miRol: ['UX/UI Designer', 'UX Researcher'],
-      herramientas: ['Figma', 'Maze', 'Miro', 'Canva'], 
+      herramientas: ['Figma', 'Maze', 'Miro', 'Canva'],
       cronologia: '2024',
-      urlEstudioCaso: 'https://www.notion.so/Caso-de-Estudio-App-Alquiler-de-Ropa-de-Segunda-Mano-31a7145a021280e7a5aad93b435bc1a6?source=copy_link', 
+      urlEstudioCaso:
+        'https://www.notion.so/Caso-de-Estudio-App-Alquiler-de-Ropa-de-Segunda-Mano-31a7145a021280e7a5aad93b435bc1a6?source=copy_link',
       textoBotonEstudio: 'Ver caso de estudio en Notion',
       galeria: [
         '/Image/ProyectoSecondStyle/Frame 3.png',
         '/Image/ProyectoSecondStyle/simple.png'
-      ] 
+      ]
     }
   },
   {
@@ -122,7 +124,7 @@ export const proyectosDePrueba: Proyecto[] = [
     urlImagen: 'https://images.unsplash.com/photo-1483058712412-4245e9b90334?auto=format&fit=crop&w=1200&q=80',
     enlace: 'https://example.com/proyecto/andy-hardy'
   },
-   {
+  {
     id: 9,
     slug: 'the-creative',
     titulo: 'The Creative',
