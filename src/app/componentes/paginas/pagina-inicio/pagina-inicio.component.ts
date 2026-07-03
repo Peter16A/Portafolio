@@ -32,8 +32,8 @@ export class PaginaInicioComponent implements OnInit {
       imagen: '/Image/original-3301079672549d007c74c7cbce004e85.webp'
     },
     {
-      titulo: 'Powertrain Timeline',
-      imagen: '/Image/original-78e260f9e244eaebecb6c4298a2528d9.webp'
+      titulo: 'GestFin',
+      imagen: '/Image/GestFin.png'
     },
     {
       titulo: 'Best Smile',
